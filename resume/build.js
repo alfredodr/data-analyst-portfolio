@@ -39,7 +39,7 @@ const children = [
   line([text('Marketing and fundraising data analyst with over four years at the University of Miami. Builds, cleans and validates campaign lists of 200,000+ constituents in SQL and Python, and creates custom ask ladders. Experienced in both digital ad tracking and donor data. Speaks English and Spanish. Open to fully remote work.')], { spacing: { line: 247 } }),
 
   heading('SKILLS'),
-  skill('Data', 'SQL (SQL Server, joins, CTEs), Python (pandas), Excel, Tableau, data validation, segmentation'),
+  skill('Data', 'SQL (SQL Server, joins, CTEs), Python (pandas), Excel, Blackbaud CRM, Tableau, data validation'),
   skill('Analytics', 'Google Analytics, Google Tag Manager, UTM tracking, Search Console, Microsoft Clarity, Supermetrics'),
   skill('Platforms', 'Google Ads, Facebook Ads, Twitter Ads, Simpli.fi, Semrush, Qualtrics, Cvent, Asana, ServiceNow'),
 
@@ -47,14 +47,14 @@ const children = [
   job('Founder, Automation and Web Tools', 'Aldo Digital Labs', 'Sep 2026 to present'),
   bullet('Built and launched Rolewind (rolewind.com), a web app and browser extension that checks job posts and fills in applications for the user to review and submit.'),
 
-  job('Data Analyst', 'University of Miami', 'Apr 2024 to Sep 2026'),
+  job('Data Analyst II', 'University of Miami', 'Apr 2024 to Sep 2026'),
   bullet('Pulled, segmented and validated lists in SQL for about 10 campaigns a year, the largest with 200,000+ constituents: alumni, parents, faculty, staff, donors and potential donors.'),
-  bullet('Delivered clean lists ready for review in 1 day, down from 5 to 6 days, by reusing my SQL and Python scripts.'),
+  bullet('Delivered clean lists ready for review in 1 day, down from 5 to 6 days, by bringing SQL and Python scripts to a team that worked in Blackbaud CRM and Excel.'),
   bullet('Wrote reusable SQL that removed deceased, do-not-contact, unsubscribed and opted-out people from every campaign list.'),
   bullet('Applied a priority order (alumni, donors, parents, staff) so a person in several groups landed on one list.'),
   bullet('Chose up to 5 funds per letter from each person’s school or giving history, standardized the fund names and made sure none repeated.'),
   bullet('Built custom ask ladders from giving history, and assigned appeal codes that tie each gift to its campaign.'),
-  bullet('Cleaned names, addresses, salutations and addressees for individuals and their spouses with Python (pandas) and Excel, and flagged invalid ZIP codes, duplicate addresses and companies listed as people.'),
+  bullet('Cleaned names, professional titles, addresses and salutations for individuals and their spouses with Python (pandas) and Excel, and left off spouses who had opted out.'),
   bullet('Prepared up to 5 segments per campaign, for appeals such as Giving Day, Giving Tuesday, Homecoming, Fall Appeal, Calendar Year End and Fiscal Year End.'),
   bullet('Caught data quality and list criteria problems before mailings went out, checked teammates’ pulls and live proofs, and trained one person on a three-person team.'),
   bullet('Built Tableau reports for my supervisor on donor count, dollars raised and causes, year over year.'),

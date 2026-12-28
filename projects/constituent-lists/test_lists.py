@@ -11,7 +11,7 @@ ALUMNI_FIRST = ["Alumni", "Donors", "Parents", "Faculty and staff", "Potential d
 def run(roles, order=DONORS_FIRST, channel="mail", opted_out=None, tied=False, **fields):
     """Build a one-person database and return (list_name, first_designation), or None if excluded."""
     row = dict(id=1, is_deceased=0, do_not_contact=0, unsubscribed=0, record_type="individual", looks_like_company=0,
-               salutation="ok", addressee="ok", preferred_school=None, last_gift_school=None, school_attended=None)
+               salutation="ok", addressee="ok", preferred_school=None, last_gift_school=None, school_attended=None, spouse_id=None)
     row.update(fields)
     con = sqlite3.connect(":memory:")
     con.execute(f"CREATE TABLE constituents ({', '.join(row)})")
@@ -25,7 +25,23 @@ def run(roles, order=DONORS_FIRST, channel="mail", opted_out=None, tied=False, *
     con.executemany("INSERT INTO campaign_priority VALUES (?, ?)", [(r, 0 if tied else i) for i, r in enumerate(order)])
     found = con.execute(SQL, {"channel": channel, "campaign": "Giving Day"}).fetchall()
     assert len(found) <= 1, "one person landed on two lists"
-    return found[0][1:] if found else None
+    return found[0][2:] if found else None
+
+
+def run_couple(role_1, role_2, **spouse):
+    """Two people married to each other, ids 1 and 2. Returns [(id, spouse_id, list_name)]."""
+    con = sqlite3.connect(":memory:")
+    row = dict(id=1, is_deceased=0, do_not_contact=0, unsubscribed=0, record_type="individual", looks_like_company=0,
+               salutation="ok", addressee="ok", preferred_school=None, last_gift_school=None, school_attended=None, spouse_id=2)
+    con.execute(f"CREATE TABLE constituents ({', '.join(row)})")
+    for person in (row, {**row, "id": 2, "spouse_id": 1, **spouse}):
+        con.execute(f"INSERT INTO constituents VALUES ({', '.join('?' * len(row))})", list(person.values()))
+    con.execute("CREATE TABLE constituent_roles (id, role)")
+    con.executemany("INSERT INTO constituent_roles VALUES (?, ?)", [(i, r) for i, r in ((1, role_1), (2, role_2)) if r])
+    con.execute("CREATE TABLE opt_outs (id, campaign)")
+    con.execute("CREATE TABLE campaign_priority (role, priority)")
+    con.executemany("INSERT INTO campaign_priority VALUES (?, ?)", [(r, i) for i, r in enumerate(ALUMNI_FIRST)])
+    return [found[:3] for found in con.execute(SQL, {"channel": "mail", "campaign": "Giving Day"})]
 
 
 tests = {
@@ -45,6 +61,10 @@ tests = {
     "one-character addressee is held": run(["Parents"], addressee="J") is None,
     "equal priority gives the same list every time":
         run(["Donors", "Alumni"], tied=True)[0] == run(["Alumni", "Donors"], tied=True)[0] == "Alumni",
+    "a couple gets one letter, led by the higher priority": run_couple("Parents", "Alumni") == [(2, 1, "Alumni")],
+    "a couple with the same priority still gets one letter": run_couple("Alumni", "Alumni") == [(1, 2, "Alumni")],
+    "a spouse with no role is still named on the letter": run_couple("Alumni", None) == [(1, 2, "Alumni")],
+    "a spouse who must not be contacted is left off": run_couple("Alumni", "Alumni", do_not_contact=1) == [(1, None, "Alumni")],
     "stated preference wins the designation": run(["Alumni"], preferred_school="Music", school_attended="Law")[1] == "Music",
     "on the alumni list, their school comes before a past gift":
         run(["Alumni"], last_gift_school="Law", school_attended="Music")[1] == "Music",

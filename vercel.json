@@ -14,5 +14,17 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/resume.pdf",
+      "destination": "/Alfredo_Dominguez_Resume.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/project/:id",
+      "destination": "/",
+      "permanent": true
+    }
   ]
 }

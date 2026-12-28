@@ -8,8 +8,8 @@ Marketing and fundraising data analyst. I build and check campaign lists of 200,
 
 | Project | Question | What it shows |
 |---|---|---|
-| [Record checks](projects/record-checks) | Is this record ready to mail, and if not, why? | Python rules for names, addresses, ZIP codes and salutations, with test cases |
-| [Constituent lists](projects/constituent-lists) | How do you give each person one place when campaign lists overlap? | SQL with CTEs, `ROW_NUMBER` and exclusion rules, with one test per situation |
+| [Record checks](projects/record-checks) | Is this record ready to mail, and how should the envelope name a person and their spouse? | Python rules for names, titles, couples, addresses and salutations, with 41 test cases |
+| [Constituent lists](projects/constituent-lists) | How do you give each person one list, and each couple one letter? | SQL with CTEs, `ROW_NUMBER` and exclusion rules, with one test per situation |
 | [Fund choices](projects/fund-choices) | Which funds should one letter offer? | Python that standardizes fund names, orders them by school or giving history, and never repeats one |
 | [Touchpoints](projects/touchpoints) | How many times is a donor contacted before a first gift, and which channel comes last? | SQL window functions, a stated rule for ties, and donors with no earlier contact kept in |
 | [Giving Day growth](projects/giving-day) | How much did the University of Miami's Giving Day grow, and which baseline is right? | Conflicting published figures, each with its source link, and a recommendation |
@@ -34,4 +34,4 @@ One HTML file, no framework. Vercel serves the `public` folder as it is.
     npm run build      # src/index.template.html -> public/index.html
     npm run resume     # resume/build.js -> public/Alfredo_Dominguez_Resume.pdf (needs LibreOffice)
 
-Edit `src/index.template.html`, not `public/index.html`. The build puts the real SQL files into the page, and the tests check that the page's JavaScript rules give the same answers as the Python ones. `site.json` holds the live address. `src/preview.html` is the source of the sharing image.
+Edit `src/index.template.html`, not `public/index.html`. The build puts the real SQL files into the page, and the tests check that the page's JavaScript rules give the same answers as the Python ones. `site.json` holds the live address and the public PostHog key. Analytics is left out while the key is empty. `src/preview.html` is the source of the sharing image.

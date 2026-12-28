@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Alfredo J Dominguez, marketing and fundraising data analyst</title>
+<title>Alfredo J Dominguez | Marketing and Fundraising Data Analyst</title>
 <meta name="description" content="Marketing and fundraising data analyst. Campaign lists of 200,000+ constituents, from the SQL pull to the final proof. SQL, Python, Excel and Tableau.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/public-sans.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="Alfredo J Dominguez">
 <meta name="theme-color" content="#12305c">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Alfredo J Dominguez, marketing and fundraising data analyst">
@@ -21,15 +23,20 @@
 <script type="application/ld+json">
 {
 "@context": "https://schema.org",
+"@type": "ProfilePage",
+"url": "__SITE__/",
+"mainEntity": {
 "@type": "Person",
 "name": "Alfredo J Dominguez",
-"jobTitle": "Data Analyst",
+"jobTitle": "Marketing and Fundraising Data Analyst",
+"description": "Data analyst for marketing and fundraising campaigns, with over four years at the University of Miami.",
 "url": "__SITE__/",
 "email": "mailto:alfredo012017@yahoo.com",
-"sameAs": ["https://linkedin.com/in/alfredodominguez1"],
+"sameAs": ["https://linkedin.com/in/alfredodominguez1", "https://github.com/alfredodr"],
 "alumniOf": {"@type": "CollegeOrUniversity", "name": "University of Sancti Spiritus"},
 "knowsLanguage": ["en", "es"],
-"knowsAbout": ["SQL", "Python", "Excel", "Tableau", "Data quality", "Audience segmentation", "Fundraising analytics"]
+"knowsAbout": ["SQL", "Python", "pandas", "Excel", "Tableau", "Blackbaud CRM", "Data quality", "Audience segmentation", "Fundraising analytics"]
+}
 }
 </script>
 <style>
@@ -42,7 +49,7 @@ h1,h2,h3{margin:0;line-height:1.12;font-weight:800;letter-spacing:-.018em;text-w
 h1{font-size:clamp(33px,4.3vw,52px)}h2{font-size:clamp(26px,3.2vw,36px)}h3{font-size:19px;letter-spacing:0;line-height:1.3}
 p{margin:0;max-width:66ch;text-wrap:pretty}a{color:inherit;text-underline-offset:4px}
 :focus-visible{outline:3px solid var(--blue);outline-offset:3px}
-button,input{font:inherit;color:inherit;border-radius:0}
+button,input,select{font:inherit;color:inherit;border-radius:0}
 .in{max-width:1160px;margin:auto;padding-inline:24px}
 section{padding-block:72px}.panel{background:var(--panel)}
 .soft{color:var(--soft)}.small{font-size:14.5px;line-height:1.5}
@@ -51,6 +58,18 @@ section{padding-block:72px}.panel{background:var(--panel)}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 56px;margin-top:32px;align-items:start}.two>div{display:grid;gap:18px}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .nb{white-space:nowrap}.skip{position:absolute;left:-999px;top:8px;background:var(--bg);padding:12px 18px;z-index:2}.skip:focus{left:8px}
+
+/* motion: short, once, and off for people who ask for less */
+@media(prefers-reduced-motion:no-preference){
+:root{interpolate-size:allow-keywords}
+a,button,.pick,.form input,.form select,.res,.stat{transition:color .18s,background-color .18s,border-color .18s}
+summary::after{transition:rotate .25s}details[open]>summary::after{rotate:180deg}
+details::details-content{height:0;overflow:clip;transition:height .32s ease,content-visibility .32s allow-discrete}details[open]::details-content{height:auto}
+.rec{animation:rise .6s ease-out}.rec .mv,.rec .no{animation:flash .9s ease-out}.res>*,.halt{animation:fade .3s ease-out}
+@supports(animation-timeline:view()){main section :is(h2,.step,.lead,.two>div,.qs>details,.job,.code,.end){animation:slide linear both;animation-timeline:view();animation-range:entry 0% cover 16%}
+.bars i{transform-origin:0 50%;animation:grow linear both;animation-timeline:view();animation-range:entry 0% cover 30%}}
+}
+@keyframes rise{from{opacity:0;translate:0 20px}}@keyframes slide{from{translate:0 24px}}@keyframes fade{from{opacity:0}}@keyframes grow{from{scale:0 1}}@keyframes flash{from{background:light-dark(#d5e6f7,#27466b)}}
 
 /* menu and first screen */
 nav{display:flex;gap:26px;align-items:center;padding-block:12px;border-bottom:1px solid var(--line)}nav b{margin-inline-end:auto}
@@ -76,9 +95,10 @@ nav a{text-decoration:none;padding-block:9px}nav a:hover{text-decoration:underli
 /* controls */
 .seg{display:flex;flex-wrap:wrap;gap:8px}.seg button{font-weight:600;font-size:15px;min-height:44px;padding:8px 14px;border:1px solid var(--edge);background:none;cursor:pointer}.seg button:hover{border-color:var(--ink)}.seg button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .form{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}.form label{font-size:14.5px;font-weight:600;grid-column:span 3}.form .w6{grid-column:span 6}.form .w2{grid-column:span 2}
-.form input{display:block;width:100%;font-size:16px;font-weight:400;height:46px;margin-top:4px;padding:0 12px;border:1px solid var(--edge);background:var(--bg)}
+.form input,.form select{display:block;width:100%;font-size:16px;font-weight:400;height:46px;margin-top:4px;padding:0 12px;border:1px solid var(--edge);background:var(--bg)}
 .stat{font-size:22px;font-weight:800;padding:12px 18px;color:var(--on);background:var(--ok)}.stat.h{background:var(--bad)}
 .cols{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:1px solid var(--line);background:var(--bg)}.cols div{padding:10px 12px;border-inline-start:1px solid var(--line);overflow-wrap:anywhere}.cols div:first-child{border:0}.cols small{display:block;font-size:13px;color:var(--soft)}.cols b{display:block;min-height:27px}.cols .mv b{color:var(--blue)}
+.cols+.cols{border-top:0}.env{margin:14px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px}.env dt{color:var(--soft)}.env dd{margin:0;font-weight:600}.why .no{color:var(--bad);font-weight:600}
 .why{margin:0;padding:0;list-style:none}.why li{padding:9px 0;border-top:1px solid var(--line)}.why li:first-child{border:0}
 fieldset{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}legend{font-weight:600;margin-bottom:8px;padding:0}
 .pick{display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 13px;border:1px solid var(--edge);cursor:pointer;line-height:1.3}.pick input{width:18px;height:18px;margin:0;accent-color:var(--blue)}.pick:has(:checked){border-color:var(--blue);background:var(--panel)}
@@ -103,7 +123,7 @@ pre{overflow-x:auto;background:#131a26;color:#eef1f6;padding:20px;font:14px/1.6 
 .big{font-weight:800;font-size:clamp(50px,6.4vw,76px);line-height:1;letter-spacing:-.03em;color:var(--blue)}.big small{display:block;font-size:19px;letter-spacing:0;line-height:1.4;font-weight:600}
 
 /* experience and contact */
-.job{display:grid;grid-template-columns:200px minmax(0,1fr);gap:4px 36px;padding-block:26px;border-top:1px solid var(--line)}.job ul{margin:10px 0 0;padding-inline-start:20px}.job li+li{margin-top:6px}.job .t{margin-top:12px;font-size:15.5px;color:var(--soft)}
+.job{display:grid;grid-template-columns:200px minmax(0,1fr);gap:4px 36px;padding-block:26px;border-top:1px solid var(--line)}.job ul{margin:10px 0 0;padding-inline-start:20px}.job li+li,.job .more ul{margin-top:6px}.job .t{margin-top:12px;font-size:15.5px;color:var(--soft)}
 .end{border-top:1px solid var(--line);padding-top:26px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 32px}.end b{display:block}
 #contact{background:var(--navy);color:#fff}#contact .in{display:grid;gap:14px}#contact .in>a{font-size:clamp(17px,2.4vw,24px);font-weight:600;overflow-wrap:anywhere;width:fit-content;padding-block:4px}#contact :focus-visible{outline-color:#fff}
 
@@ -116,10 +136,11 @@ nav{gap:16px;padding-block:6px;font-size:15px}nav .wide{display:none}
 .band dl{grid-template-columns:repeat(2,minmax(0,1fr));padding-block:22px}.band dt{font-size:15.5px}
 .code{margin-top:16px}#experience h2{margin-bottom:16px!important}.job{padding-block:14px}.job .fold{margin-top:6px}.job:has(.fold){padding-bottom:0}.end{padding-top:16px;gap:12px}.letter{padding:16px 18px;gap:10px;font-size:15px}.qs .why li:first-child{border:0}.qs .why{margin:0 0 8px}
 }
-@media(max-width:560px){.go a{flex:1;padding-inline:8px}.go a:first-child{flex-basis:100%}.cols{grid-template-columns:repeat(6,minmax(0,1fr))}.cols div{grid-column:span 2;border:0;padding:8px 10px}.cols div:nth-child(n+4){grid-column:span 3}.seg button,.pick{padding-inline:11px;font-size:14.5px}nav{gap:13px;font-size:14.5px}}
+@media(max-width:560px){.go a{flex:1;padding-inline:8px}.go a:first-child{flex-basis:100%}.cols{display:flex;flex-wrap:wrap}.cols div{border:0;padding:6px 12px}.cols div:has(b:empty){display:none}.seg button,.pick{padding-inline:11px;font-size:14.5px}nav{gap:13px;font-size:14.5px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 @media(forced-colors:active){.bars i{background:CanvasText}.seg button[aria-pressed=true]{outline:3px solid Highlight}}
 </style>
+<script>/* __POSTHOG__ */addEventListener('load',()=>{if(location.hostname=='localhost'||location.hostname=='127.0.0.1')return;setTimeout(()=>{const s=document.createElement('script');s.src='__POSTHOG_HOST__'.replace('.i.','-assets.i.')+'/static/array.js';s.onload=()=>posthog.init('__POSTHOG__',{api_host:'__POSTHOG_HOST__',persistence:'memory',person_profiles:'identified_only',disable_session_recording:true,disable_surveys:true,respect_dnt:true});document.head.append(s)},1200)})</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -145,20 +166,20 @@ nav{gap:16px;padding-block:6px;font-size:15px}nav .wide{display:none}
 <section id="checks" class="panel"><div class="in">
 <p class="step">Step 1 of 3: check the record</p>
 <h2>Every record is checked before it reaches a mailbox</h2>
-<p class="lead">Follow one placeholder record, Jordan Sample, from raw data to the final proof. These are the kinds of checks I ran on campaign lists.</p>
-<div class="two">
+<p class="lead">Follow one placeholder record, Jordan Sample, from raw data to the final proof. Many records had a spouse, so both people are checked before their names share an envelope.</p>
+<div class="two wide">
 <div>
 <div class="seg" id="ex" role="group" aria-label="Example records"></div>
 <details class="fold" open><summary class="mob">Edit this record</summary>
-<div class="form"><label>First name<input id="i-first" autocomplete="off"></label><label>Last name<input id="i-last" autocomplete="off"></label><label class="w6">Address line 1<input id="i-address" autocomplete="off"></label><label class="w2">City<input id="i-city" autocomplete="off"></label><label class="w2">State<input id="i-state" autocomplete="off"></label><label class="w2">ZIP<input id="i-zip" inputmode="numeric" autocomplete="off"></label><label class="w6">Salutation<input id="i-salutation" autocomplete="off"></label></div>
+<div class="form"><label>First name<input id="i-first" autocomplete="off"></label><label>Last name<input id="i-last" autocomplete="off"></label><label class="w2">Spouse first<input id="i-spouse_first" autocomplete="off"></label><label class="w2">Spouse last<input id="i-spouse_last" autocomplete="off"></label><label class="w2">Spouse status<select id="i-spouse_flag"><option value="">Can contact</option><option>opted out</option><option>do not contact</option><option>deceased</option></select></label><label class="w6">Address line 1<input id="i-address" autocomplete="off"></label><label class="w2">City<input id="i-city" autocomplete="off"></label><label class="w2">State<input id="i-state" autocomplete="off"></label><label class="w2">ZIP<input id="i-zip" inputmode="numeric" autocomplete="off"></label><label class="w6">Salutation<input id="i-salutation" autocomplete="off"></label></div>
 </details>
 <p class="small soft">Placeholder examples, not real records. Nothing you type leaves this page.</p>
 </div>
-<div id="out" aria-live="polite"><div class="stat" id="stat"></div><div class="cols" id="cols"></div><ul class="why" id="why"></ul></div>
+<div id="out" aria-live="polite"><div class="stat" id="stat"></div><div id="cols"></div><ul class="why" id="why"></ul></div>
 </div>
 <details class="code"><summary>All the checks</summary>
-<div class="two" style="margin:8px 0 16px"><div><h3>In the demo above</h3><ul class="why"><li>Suffixes, titles and middle initials moved to their own columns</li><li>Companies listed as individuals</li><li>Address lines with only a unit number</li><li>Missing or invalid ZIP codes, states and city names</li><li>One-character salutations</li><li>Correctional, detention and rehabilitation facilities excluded</li></ul></div>
-<div><h3>Also part of my work</h3><ul class="why"><li>Duplicate addresses</li><li>Wrong or one-character addressees</li><li>The same checks on the spouse’s record, when there was one</li><li>Fund names standardized, with none repeated across the 5 choices on a letter</li><li>Deceased, do-not-contact and unsubscribed people excluded</li></ul></div></div>
+<div class="two" style="margin:8px 0 16px"><div><h3>In the demo above</h3><ul class="why"><li>Professional titles, middle initials and suffixes moved to their own columns</li><li>Courtesy titles such as Mr., Ms. and Brother removed</li><li>Spouse checked the same way, and left off if they opted out, asked not to be contacted or died</li><li>One envelope name and one greeting for a couple</li><li>First name with one letter: greeting uses the letter and last name</li><li>Two people typed into one name, placeholder names, numbers, broken accents and all capitals</li><li>Companies listed as individuals, and estate records</li><li>Address, city, state and ZIP code problems</li><li>Correctional, detention and rehabilitation facilities excluded</li></ul></div>
+<div><h3>Also part of my work</h3><ul class="why"><li>Duplicate addresses</li><li>Fund names standardized, with none repeated across the 5 choices on a letter</li><li>Deceased, do-not-contact and unsubscribed people excluded (step 2)</li></ul></div></div>
 </details>
 <a class="repo" href="__REPO__/tree/main/projects/record-checks">Python rules and test cases on GitHub</a>
 </div></section>
@@ -166,7 +187,7 @@ nav{gap:16px;padding-block:6px;font-size:15px}nav .wide{display:none}
 <section id="lists"><div class="in">
 <p class="step">Step 2 of 3: choose the list</p>
 <h2>One person, one list</h2>
-<p class="lead">Someone can be a graduate, a parent and a donor. A priority order gives them one request, and none if they opted out.</p>
+<p class="lead">Someone can be a graduate, a parent and a donor. A priority order gives them one request, and none if they opted out. A couple gets one letter, not two.</p>
 <div class="two">
 <div><fieldset id="roles"><legend>This person is</legend></fieldset><fieldset id="flags"><legend>Their record says</legend></fieldset></div>
 <div><div class="seg" role="group" aria-label="Campaign priority"><button type="button" id="o2" aria-pressed="true">Alumni first</button><button type="button" id="o1" aria-pressed="false">Donors first</button></div>
@@ -217,17 +238,18 @@ nav{gap:16px;padding-block:6px;font-size:15px}nav .wide{display:none}
 <section id="experience"><div class="in"><h2 style="margin-bottom:28px">Experience</h2>
 <div class="job"><b>Sep 2026 to present</b><div><h3>Founder, Automation and Web Tools</h3><p class="soft">Aldo Digital Labs</p>
 <ul><li>Built and launched <a href="https://rolewind.com">Rolewind</a>, a web app and browser extension that checks job posts and fills in applications for the user to review and submit</li></ul></div></div>
-<div class="job"><b>Apr 2024 to Sep 2026</b><div><h3>Data Analyst</h3><p class="soft">University of Miami</p>
+<div class="job"><b>Apr 2024 to Sep 2026</b><div><h3>Data Analyst II</h3><p class="soft">University of Miami</p>
 <ul><li>Pulled, segmented and validated lists in SQL for about 10 campaigns a year, the largest with 200,000+ constituents</li>
-<li>Delivered clean lists ready for review in 1 day, down from 5 to 6 days, by reusing my SQL and Python scripts</li>
+<li>Delivered clean lists ready for review in 1 day, down from 5 to 6 days, by bringing SQL and Python scripts to a team that worked in Blackbaud CRM and Excel</li>
 <li>Wrote reusable SQL that removed deceased, do-not-contact, unsubscribed and opted-out people from every campaign list</li>
-<li>Applied a priority order (alumni, donors, parents, staff) so a person in several groups landed on one list</li>
+<li>Applied a priority order (alumni, donors, parents, staff) so a person in several groups landed on one list</li></ul>
+<details class="fold more" open><summary class="mob">More from this role</summary><ul>
 <li>Chose up to 5 funds per letter from each person’s school or giving history, standardized the fund names and made sure none repeated</li>
 <li>Built custom ask ladders from giving history, and assigned appeal codes that tie each gift to its campaign</li>
-<li>Cleaned names, addresses, salutations and addressees for individuals and their spouses with Python (pandas) and Excel</li>
+<li>Cleaned names, professional titles, addresses and salutations for individuals and their spouses with Python (pandas) and Excel, and left off spouses who had opted out</li>
 <li>Caught data quality and list criteria problems before mailings went out, checked teammates’ pulls and live proofs, and trained one person on a three-person team</li>
 <li>Built Tableau reports for my supervisor on donor count, dollars raised and causes, year over year</li></ul>
-<p class="t">Campaigns: Fall Appeal, Calendar Year End, Fiscal Year End, Giving Day, Giving Tuesday, Homecoming, UM License Plate.</p></div></div>
+<p class="t">Campaigns: Fall Appeal, Calendar Year End, Fiscal Year End, Giving Day, Giving Tuesday, Homecoming, UM License Plate. Tools: SQL Server, Python, Excel, Blackbaud CRM, Tableau.</p></details></div></div>
 <div class="job"><b>Apr 2022 to Mar 2024</b><div><h3>Associate Director, Digital Ad Marketing</h3><p class="soft">University of Miami</p>
 <details class="fold" open><summary class="mob">What I did</summary><ul><li>Oversaw digital data analysis, UTM tracking and paid ad tracking for the Gables and Medical campuses</li>
 <li>Set up and tracked Google Ads and Facebook Ads for annual campaigns, led by Giving Day and Homecoming</li>
@@ -240,7 +262,9 @@ nav{gap:16px;padding-block:6px;font-size:15px}nav .wide{display:none}
 </div></section>
 </main>
 
-<footer><section id="contact"><div class="in"><h2>Need someone to get the data right?</h2><p>I’m looking for a fully remote data analyst role, and I’m open to contract and <span class="nb">part-time</span> work.</p><a href="mailto:alfredo012017@yahoo.com">alfredo012017@yahoo.com</a><a href="https://linkedin.com/in/alfredodominguez1">linkedin.com/in/alfredodominguez1</a><a href="/Alfredo_Dominguez_Resume.pdf">Resume (PDF)</a></div></section></footer>
+<footer><section id="contact"><div class="in"><h2>Need someone to get the data right?</h2><p>I’m looking for a fully remote data analyst role, and I’m open to contract and <span class="nb">part-time</span> work.</p><a href="mailto:alfredo012017@yahoo.com">alfredo012017@yahoo.com</a><a href="https://linkedin.com/in/alfredodominguez1">linkedin.com/in/alfredodominguez1</a><a href="/Alfredo_Dominguez_Resume.pdf">Resume (PDF)</a>
+<p class="small"><!-- __POSTHOG__ -->This site counts visits with PostHog. It sets no cookies and does not record what you type.</p>
+</div></section></footer>
 
 <script>{
 const $=i=>document.getElementById(i),esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -252,54 +276,101 @@ const fold=()=>document.querySelectorAll('.fold').forEach(d=>{d.open=!small.matc
 fold();small.onchange=fold;
 
 /* record checks: same rules as projects/record-checks/check_record.py */
-const SUF={JR:'Jr.',SR:'Sr.',II:'II',III:'III',IV:'IV'},TIT={DR:'Dr.',MD:'MD',PHD:'PhD'},FAKE=['00000','11111','99999'],START={};
+const SUF={JR:'Jr.',SR:'Sr.',II:'II',III:'III',IV:'IV'},TIT={DR:'Dr.',PROF:'Prof.',MD:'MD',PHD:'PhD',DDS:'DDS',ESQ:'Esq.'},COURTESY=['MR','MRS','MS','MISS','MX','BROTHER','SISTER'],DOCTORS=['Dr.','MD','PhD','DDS'],HOLDERS=['unknown','n/a','none','null','test','anonymous'],JOINT=/&|\+|\band\b/i,DEAD=/\bestate of\b|\bdeceased\b/i,FAKE=['00000','11111','99999'],START={};
 ['CT MA ME NH NJ RI VT PR VI AE','DE NY PA','DC MD NC SC VA WV','AL FL GA MS TN AA','IN KY MI OH','IA MN MT ND SD WI','IL KS MO NE','AR LA OK TX','AZ CO ID NM NV UT WY','AK CA HI OR WA GU AS MP AP'].forEach((l,d)=>l.split(' ').forEach(s=>START[s]=String(d)));
-const check=r=>{
-  const o={title:'',first:'',middle:'',last:'',suffix:''},iss=[],st=r.state.trim().toUpperCase(),z=r.zip.trim().slice(0,5);
-  for(const c of['first','last']){
+const key=w=>w.replaceAll('.','').toUpperCase(),lower1=t=>'Spouse: '+t[0].toLowerCase()+t.slice(1);
+const proper=t=>t.toLowerCase().replace(/(^|[ \-'’])(\p{L})/gu,(m,a,b)=>a+b.toUpperCase()).replace(/(^|[ \-])Mc(\p{L})/gu,(m,a,b)=>a+'Mc'+b.toUpperCase());
+const cleanName=(first,last)=>{
+  const out={title:'',first:'',middle:'',last:'',suffix:''},fixes=[],issues=[];
+  first=first.normalize('NFC');last=last.normalize('NFC');
+  const bare=first.replace(/["“(][^"”)]*["”)]/g,' ');
+  if(bare!=first)fixes.push('Nickname taken out of the first name');
+  for(const[c,text]of[['first',bare],['last',last]]){
     const keep=[];
-    for(const w of r[c].replace(/,/g,' ').split(/\s+/).filter(Boolean)){
-      const k=w.replace(/\./g,'').toUpperCase();
-      if(Object.hasOwn(SUF,k))o.suffix=SUF[k];
-      else if(Object.hasOwn(TIT,k)){if(!o.title.includes(TIT[k]))o.title=[o.title,TIT[k]].filter(Boolean).join(', ')}
-      else if(c=='first'&&keep.length&&k.length==1)o.middle=k;
+    for(const w of text.replaceAll(',',' ').split(/\s+/).filter(Boolean)){
+      const k=key(w);
+      if(Object.hasOwn(SUF,k))out.suffix=SUF[k];
+      else if(Object.hasOwn(TIT,k)){if(!out.title.includes(TIT[k]))out.title=[out.title,TIT[k]].filter(Boolean).join(', ')}
+      else if(COURTESY.includes(k)&&c=='first'&&!keep.length)fixes.push('Courtesy title removed');
+      else if(c=='first'&&keep.length&&/^\p{L}$/u.test(k))out.middle=k;
       else keep.push(w)
     }
-    o[c]=keep.join(' ')
+    let v=keep.join(' ');
+    if(v.length>2&&v.toLowerCase()!=v.toUpperCase()&&(v==v.toUpperCase()||v==v.toLowerCase())){v=proper(v);fixes.push('Capital letters corrected')}
+    out[c]=v
   }
-  if(/\b(inc|llc|corp|corporation|company|foundation|trust|ltd)\b/i.test(r.first+' '+r.last))iss.push('Company listed as an individual');
-  if(!r.address.trim())iss.push('Address line 1 is missing');
-  else if(/^\s*(?:(?:apt|apartment|unit|suite|ste)\b\.?|#)\s*[\w-]*\s*$/i.test(r.address))iss.push('Address line 1 has only a unit number');
-  if(!/^\p{L}[\p{L} .'\-]+$/u.test(r.city.trim()))iss.push('City name is missing or not valid');
-  if(!st)iss.push('State is missing');else if(!Object.hasOwn(START,st))iss.push('State is not valid');
-  if(!z)iss.push('ZIP code is missing');else if(!/^\d{5}$/.test(z)||FAKE.includes(z))iss.push('ZIP code is not real');
-  else if(Object.hasOwn(START,st)&&z[0]!=START[st])iss.push('ZIP code does not match the state');
-  if(r.salutation.trim().length<=1)iss.push('Salutation is missing or one character');
-  if(/\b(correctional|detention|penitentiary|prison|jail|rehab|rehabilitation)\b/i.test(r.address))return[o,['Institutional address'],'Exclude'];
-  return[o,iss,iss.length?'Hold for correction':'Ready to mail']
+  const moved=[['title','title'],['middle','middle initial'],['suffix','suffix']].filter(([c])=>out[c]).map(x=>x[1]);
+  if(moved.length)fixes.push('Moved to its own column: '+moved.join(', '));
+  if([first,last].some(t=>HOLDERS.includes(t.trim().toLowerCase())))issues.push('Placeholder used as a name');
+  else if(/Ã[^A-Za-z\s]|â€|\ufffd/.test(first+last))issues.push('Name has broken characters');
+  else if(JOINT.test(first))issues.push('Two people in one first name');
+  else if(/[^\p{L} .'’-]/u.test(out.first+out.last))issues.push('Name has numbers or symbols');
+  if(!key(out.first))issues.push('First name is missing');
+  if(!key(out.last))issues.push('Last name is missing');
+  else if(key(out.last).length==1)issues.push('Last name is one character');
+  else if(out.first.toLowerCase()==out.last.toLowerCase())issues.push('First and last name are the same');
+  return[out,[...new Set(fixes)],issues]
+};
+const firstPart=n=>(key(n.first).length==1?key(n.first)+'.':n.first)+(n.middle&&` ${n.middle}.`);
+const fullName=n=>{const t=n.title.split(', ').filter(Boolean),after=t.filter(x=>x!='Dr.'&&x!='Prof.'),before=after.length?[]:t.slice(0,1);return[[...before,firstPart(n),n.last,n.suffix].filter(Boolean).join(' '),...after].join(', ')};
+const greeting=n=>{const t=n.title.split(', ');return t.some(x=>DOCTORS.includes(x))?'Dr. '+n.last:t.includes('Prof.')?'Prof. '+n.last:key(n.first).length==1?key(n.first)+'. '+n.last:n.first};
+const lettersFor=(p,s)=>{
+  if(!s)return[fullName(p),greeting(p)];
+  const a=greeting(p),b=greeting(s),same=p.last.toLowerCase()==s.last.toLowerCase()&&![p,s].some(n=>n.title||n.suffix);
+  return[same?`${firstPart(p)} and ${firstPart(s)} ${p.last}`:`${fullName(p)} and ${fullName(s)}`,a==b&&a.startsWith('Dr. ')?'Drs. '+p.last:`${a} and ${b}`]
+};
+const check=r=>{
+  let[name,fixes,issues]=cleanName(r.first,r.last),spouse=null;
+  const text=r.first+' '+r.last,st=r.spouse_first+' '+r.spouse_last;
+  if(/\b(inc|llc|corp|corporation|company|foundation|trust|ltd)\b/i.test(text))issues.unshift('Company listed as an individual');
+  if(st.trim()){
+    const reason=DEAD.test(st)?'deceased':r.spouse_flag;
+    if(reason)fixes.push('Spouse left off: '+reason);
+    else{
+      const[s,f,i]=cleanName(r.spouse_first,r.spouse_last);spouse=s;
+      if(s.first==name.first&&s.last==name.last)i.push('Same person as the main record');
+      fixes.push(...f.map(lower1));issues.push(...i.map(lower1))
+    }
+  }
+  const[addressee,built]=lettersFor(name,spouse),given=r.salutation.trim();
+  const usable=key(given).length>1&&!COURTESY.includes(key(given.split(/\s+/)[0]))&&JOINT.test(given)==!!spouse,salutation=usable?given:built;
+  if(salutation!=given&&salutation)fixes.push('Salutation rebuilt');
+  const state=r.state.trim().toUpperCase(),z=r.zip.trim().slice(0,5);
+  if(!r.address.trim())issues.push('Address line 1 is missing');
+  else if(/^\s*(?:(?:apt|apartment|unit|suite|ste)\b\.?|#)\s*[\w-]*\s*$/i.test(r.address))issues.push('Address line 1 has only a unit number');
+  if(!/^\p{L}[\p{L} .'\-]+$/u.test(r.city.trim()))issues.push('City name is missing or not valid');
+  if(!state)issues.push('State is missing');else if(!Object.hasOwn(START,state))issues.push('State is not valid');
+  if(!z)issues.push('ZIP code is missing');else if(!/^\d{5}$/.test(z)||FAKE.includes(z))issues.push('ZIP code is not real');
+  else if(Object.hasOwn(START,state)&&z[0]!=START[state])issues.push('ZIP code does not match the state');
+  let status=issues.length?'Hold for correction':'Ready to mail';
+  if(DEAD.test(text))[issues,status]=[['Name shows the person is deceased'],'Exclude'];
+  else if(/\b(correctional|detention|penitentiary|prison|jail|rehab|rehabilitation)\b/i.test(r.address))[issues,status]=[['Institutional address'],'Exclude'];
+  return{name,spouse,addressee,salutation,fixes,issues,status}
 };
 window.checkRecord=check;
 
-const F=['first','last','address','city','state','zip','salutation'],EX=[
-['Misplaced name',['Dr. Jordan A.','Sample Jr.','100 Example Street','Miami','FL','33146','Dr. Sample']],
-['Bad address',['Jordan','Sample','Apt 4B','M1ami??','FL','00000','Jordan']],
-['Company',['Sample','Company Inc.','100 Example Street','Miami','FL','90210','M']],
-['Excluded',['Jordan','Sample','Example Correctional Center','Miami','FL','33146','Jordan']]];
-let rec,clean,status,listed,funds=[],given=1,first=1;
+const F=['first','last','spouse_first','spouse_last','spouse_flag','address','city','state','zip','salutation'],HOME=['100 Example Street','Miami','FL','33146'],EX=[
+['Couple',['Mr. Jordan A.','SAMPLE Jr.','Dr. Alex','Rivera','',...HOME,'J']],
+['Spouse opted out',['Jordan','Sample','Mrs. Alex','Sample','opted out',...HOME,'Jordan and Alex']],
+['Initial only',['J','Sample','','','',...HOME,'J']],
+['Bad address',['Jordan','Sample','','','','Apt 4B','M1ami??','FL','00000','Jordan']],
+['Two people in one name',['Jordan & Alex','Sample','','','',...HOME,'Jordan']],
+['Company',['Sample','Company Inc.','','','','100 Example Street','Miami','FL','90210','M']],
+['Excluded',['Jordan','Sample','','','','Example Correctional Center',...HOME.slice(1),'Jordan']]];
+let rec,res,listed,funds=[],given=1,first=1;
 
 const show=()=>{
-  rec=Object.fromEntries(F.map(f=>[f,$('i-'+f).value]));
-  const[o,iss,s]=check(rec),ready=s=='Ready to mail';clean=o;status=s;
-  const moved=[o.title&&'title',o.middle&&'middle initial',o.suffix&&'suffix'].filter(Boolean);
-  const notes=[...iss,...(moved.length?['Moved to its own column: '+moved.join(', ')]:[])];
+  rec=Object.fromEntries(F.map(f=>[f,$('i-'+f).value]));res=check(rec);
+  const{name:o,spouse:sp,issues,fixes,status:s}=res,ready=s=='Ready to mail',notes=[...issues,...fixes];
   if(!notes.length)notes.push('No problems found');
   /* step 1 */
   $('stat').textContent=s;$('stat').className='stat'+(ready?'':' h');
-  $('cols').innerHTML=[['Title','title'],['First name','first'],['Middle name','middle'],['Last name','last'],['Suffix','suffix']].map(([l,k])=>`<div class="${['title','middle','suffix'].includes(k)&&o[k]?'mv':''}"><small>${l}</small><b>${esc(o[k])}</b></div>`).join('');
-  $('why').innerHTML=notes.map(x=>`<li>${esc(x)}</li>`).join('');
+  const cols=(n,who)=>`<div class="cols">${[['title',who?who+' title':'Title'],['first','First name'],['middle','Middle'],['last','Last name'],['suffix','Suffix']].map(([k,l])=>`<div class="${['title','middle','suffix'].includes(k)&&n[k]?'mv':''}"><small>${l}</small><b>${esc(n[k])}</b></div>`).join('')}</div>`;
+  $('cols').innerHTML=cols(o)+(sp?cols(sp,'Spouse'):'')+`<dl class="env"><dt>Envelope</dt><dd>${esc(res.addressee)}</dd><dt>Greeting</dt><dd>Dear ${esc(res.salutation)},</dd></dl>`;
+  $('why').innerHTML=issues.map(x=>`<li class="no">${esc(x)}</li>`).join('')+notes.slice(issues.length).map(x=>`<li>${esc(x)}</li>`).join('');
   /* first screen: before and after */
-  const bad=(...w)=>iss.some(i=>w.some(x=>i.startsWith(x))),place=[rec.city,rec.state,rec.zip].filter(Boolean).join(', ');
-  $('rows').innerHTML=[['Title','',o.title],['First name',rec.first,o.first],['Middle','',o.middle],['Last name',rec.last,o.last,bad('Company')],['Suffix','',o.suffix],['Address',rec.address,rec.address,bad('Address','Institutional')],['City, state, ZIP',place,place,bad('City','State','ZIP')],['Salutation',rec.salutation,rec.salutation,bad('Salutation')]]
+  const bad=(...w)=>issues.some(i=>w.some(x=>i.startsWith(x))),place=[rec.address,rec.city,rec.state+' '+rec.zip].join(', '),was=(rec.spouse_first+' '+rec.spouse_last).trim();
+  $('rows').innerHTML=[['Title','',o.title],['First name',rec.first,o.first,bad('First','Two','Placeholder','Name')],['Middle','',o.middle],['Last name',rec.last,o.last,bad('Company','Last')],['Suffix','',o.suffix],['Spouse',was,sp?fullName(sp):was?'Left off':'',bad('Spouse')],['Address',place,place,bad('Address','Institutional','City','State','ZIP')],['Salutation',rec.salutation,res.salutation]]
   .map(([l,a,b,no])=>`<tr><th scope="row">${l}</th><td class="${a&&a!=b?'was':''}">${esc(a)}</td><td class="${no?'no':a!=b?'mv':''}">${esc(b)}${no?'<span class="vh"> (needs attention)</span>':''}</td></tr>`).join('');
   $('foot').className='foot'+(ready?'':' h');$('foot').innerHTML=`<b>${s}</b>${esc(notes.join('. '))}.`;
   proof()
@@ -307,7 +378,7 @@ const show=()=>{
 /* both sets of example buttons drive the same record; only the one in use is announced */
 const mark=i=>['ex','ex2'].forEach(e=>[...$(e).children].forEach((b,j)=>b.setAttribute('aria-pressed',i==j)));
 const load=i=>{F.forEach((f,j)=>$('i-'+f).value=EX[i][1][j]);mark(i);show()};
-['ex','ex2'].forEach(e=>{$(e).innerHTML=EX.map(x=>`<button type="button">${x[0]}</button>`).join('');[...$(e).children].forEach((b,i)=>b.onclick=()=>{$('foot').ariaLive=e=='ex2'?'polite':'off';$('out').ariaLive=e=='ex'?'polite':'off';load(i)})});
+['ex','ex2'].forEach(e=>{$(e).innerHTML=(e=='ex'?EX:EX.slice(0,4)).map(x=>`<button type="button">${x[0]}</button>`).join('');[...$(e).children].forEach((b,i)=>b.onclick=()=>{$('foot').ariaLive=e=='ex2'?'polite':'off';$('out').ariaLive=e=='ex'?'polite':'off';load(i)})});
 F.forEach(f=>$('i-'+f).oninput=()=>{$('foot').ariaLive='off';$('out').ariaLive='polite';mark(-1);show()});
 
 /* step 2: one list */
@@ -339,11 +410,10 @@ const ladder=()=>{
   press('g1','g2',!!given);proof()
 };
 const proof=()=>{
-  if(!clean||listed===undefined)return;
+  if(!res||listed===undefined)return;const status=res.status;
   const stop=status!='Ready to mail'?`Step 1 marked this record “${status}”.`:!listed?'Step 2 left this person off the campaign.':'';
   if(stop){$('letter').innerHTML=`<p class="halt">No letter printed</p><p>${stop}</p>`;return}
-  const t=clean.title.split(', '),name=[t.includes('Dr.')&&'Dr.',clean.first,clean.middle&&clean.middle+'.',clean.last,clean.suffix].filter(Boolean).join(' '),after=t.filter(x=>x&&x!='Dr.');
-  $('letter').innerHTML=`<p>${esc([name,...after].join(', '))}<br>${esc(rec.address.trim())}<br>${esc(rec.city.trim())}, ${esc(rec.state.trim().toUpperCase())} ${esc(rec.zip.trim())}</p><p>Dear ${esc(rec.salutation.trim())},</p><p>${given?`Thank you for your last gift of ${money(+$('amt').value)}. Would you consider another gift this year?`:'Would you consider your first gift this year?'}</p><ul class="asks">${amounts().map(v=>`<li>${money(v)}</li>`).join('')}<li>Other</li></ul><p>Choose a fund:</p><ul class="asks funds">${funds.map(x=>`<li>${x}</li>`).join('')}</ul>`
+  $('letter').innerHTML=`<p>${esc(res.addressee)}<br>${esc(rec.address.trim())}<br>${esc(rec.city.trim())}, ${esc(rec.state.trim().toUpperCase())} ${esc(rec.zip.trim())}</p><p>Dear ${esc(res.salutation)},</p><p>${given?`Thank you for your last gift of ${money(+$('amt').value)}. Would you consider another gift this year?`:'Would you consider your first gift this year?'}</p><ul class="asks">${amounts().map(v=>`<li>${money(v)}</li>`).join('')}<li>Other</li></ul><p>Choose a fund:</p><ul class="asks funds">${funds.map(x=>`<li>${x}</li>`).join('')}</ul>`
 };
 const history=v=>{given=v;$('r0').checked=!!v;place();ladder()};
 $('amt').oninput=ladder;$('g1').onclick=()=>history(1);$('g2').onclick=()=>history(0);

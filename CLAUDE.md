@@ -16,7 +16,7 @@ Static portfolio site, one-page resume, and four small SQL and Python projects.
 |---|---|
 | `src/index.template.html` | Website source. Edit this, never `public/index.html` |
 | `build.py` | Puts the real SQL files into the page |
-| `site.json` | Live address and repo address, used by the page and the resume |
+| `site.json` | Live address, repo address and public PostHog key. Analytics is left out while the key is empty |
 | `public/` | The only folder that is deployed |
 | `resume/build.js` | Resume source |
 | `projects/` | Record checks, constituent lists, fund choices, touchpoints, Giving Day |
