@@ -1,0 +1,60 @@
+// Checks the public page, the resume and the repo. Run with: npm test
+const { test } = require('node:test');
+const assert = require('node:assert');
+const fs = require('fs');
+const path = require('path');
+const { execFileSync } = require('child_process');
+const root = path.join(__dirname, '..');
+const read = f => fs.readFileSync(path.join(root, f), 'utf8');
+const page = read('public/index.html');
+const plain = page.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+
+// The record checker on the page must give the same answers as projects/record-checks/check_record.py.
+const code = page.slice(page.indexOf('const SUF='), page.indexOf('window.checkRecord=check'));
+const check = new Function(code + ';return check')();
+for (const c of JSON.parse(read('projects/record-checks/cases.json')))
+  test('page rules: ' + c.n, () => {
+    const [name, issues, status] = check(c.r);
+    assert.deepStrictEqual(Object.values(name), c.name);
+    assert.strictEqual(status, c.status);
+    assert.strictEqual(issues.length, c.issues);
+  });
+
+const PHONE = /(?<![\d.-])\(?\d{3}\)?[-. ]\d{3}[-. ]\d{4}(?!\d)/;
+test('no unfilled markers on the page', () => assert.ok(!/__[A-Z]+__/.test(page)));
+test('files on the page exist in public', () => {
+  for (const [, f] of page.matchAll(/(?:href="|url\()\/([\w.\/-]+)/g)) assert.ok(fs.existsSync(path.join(root, 'public', f)), f);
+});
+test('the page loads nothing from other sites', () => {
+  assert.ok(!/<script[^>]+src=|<img[^>]+src="http|@import|url\(["']?http|<link[^>]+rel="(?:stylesheet|preload)"[^>]+href="http/.test(page));
+});
+test('structured data is valid JSON', () => {
+  assert.strictEqual(JSON.parse(page.match(/ld\+json">([\s\S]*?)<\/script>/)[1])['@type'], 'Person');
+});
+test('no private files or phone numbers in the repo', () => {
+  const files = execFileSync('git', ['ls-files', '-co', '--exclude-standard'], { cwd: root, encoding: 'utf8' }).split('\n').filter(Boolean);
+  for (const f of files) {
+    assert.ok(!/(^|\/)(\.env|private\/|PROMPT\.md|CLAUDE\.local\.md)/.test(f), f + ' must not be in the repo');
+    if (!/\.(pdf|docx|woff2|png)$|package-lock/.test(f) && fs.existsSync(path.join(root, f))) assert.ok(!PHONE.test(read(f)), 'phone number in ' + f);
+  }
+});
+
+const MATCH = ['200,000+ constituents', 'about 10 campaigns a year', 'Sep 2026 to present', 'Apr 2024 to Sep 2026', 'Apr 2022 to Mar 2024', 'Feb 2020 to Apr 2022',
+  'Founder, Automation and Web Tools', 'Data Analyst', 'Associate Director, Digital Ad Marketing', 'Digital Marketing Specialist',
+  'a web app and browser extension that checks job posts and fills in applications for the user to review and submit',
+  'Helped set KPIs with my supervisor and stakeholders', 'Python (pandas)', 'linkedin.com/in/alfredodominguez1', 'alfredo012017@yahoo.com', '3,200'];
+test('the Word resume matches the page and has no phone number', async () => {
+  const zip = await require('jszip').loadAsync(fs.readFileSync(path.join(root, 'resume/Alfredo_Dominguez_Resume.docx')));
+  const text = (await zip.file('word/document.xml').async('string')).replace(/<w:tab\/>/g, ' ').replace(/<\/w:p>/g, '\n').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&');
+  assert.ok(!PHONE.test(text));
+  for (const m of MATCH) { assert.ok(text.includes(m), 'resume is missing: ' + m); assert.ok(plain.includes(m), 'page is missing: ' + m); }
+});
+
+let pdf = null;
+try { pdf = execFileSync('pdftotext', ['-layout', path.join(root, 'public/Alfredo_Dominguez_Resume.pdf'), '-'], { encoding: 'utf8' }); } catch { /* not installed */ }
+test('the public PDF is one page, has no phone number and matches', { skip: pdf === null && 'pdftotext is not installed' }, () => {
+  assert.strictEqual(pdf.split('\f').length, 2);
+  assert.ok(!PHONE.test(pdf));
+  const flat = pdf.replace(/\s+/g, ' ');
+  for (const m of MATCH) assert.ok(flat.includes(m), 'PDF is missing: ' + m);
+});
