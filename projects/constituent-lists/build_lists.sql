@@ -24,7 +24,10 @@ ranked AS (                 -- a person can be an alumnus, a parent and a donor 
 )
 SELECT k.id,
        k.role AS list_name,
-       COALESCE(c.preferred_school, c.last_gift_school, c.school_attended, 'University-wide') AS designation
+       CASE WHEN k.role = 'Alumni'     -- alumni: their own school first. Others: where they gave first
+            THEN COALESCE(c.preferred_school, c.school_attended, c.last_gift_school, 'University-wide')
+            ELSE COALESCE(c.preferred_school, c.last_gift_school, c.school_attended, 'University-wide')
+       END AS first_designation
 FROM ranked k
 JOIN constituents c ON c.id = k.id
 WHERE k.choice = 1

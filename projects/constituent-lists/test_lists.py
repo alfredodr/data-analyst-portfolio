@@ -9,7 +9,7 @@ ALUMNI_FIRST = ["Alumni", "Donors", "Parents", "Faculty and staff", "Potential d
 
 
 def run(roles, order=DONORS_FIRST, channel="mail", opted_out=None, tied=False, **fields):
-    """Build a one-person database and return (list_name, designation), or None if excluded."""
+    """Build a one-person database and return (list_name, first_designation), or None if excluded."""
     row = dict(id=1, is_deceased=0, do_not_contact=0, unsubscribed=0, record_type="individual", looks_like_company=0,
                salutation="ok", addressee="ok", preferred_school=None, last_gift_school=None, school_attended=None)
     row.update(fields)
@@ -46,6 +46,10 @@ tests = {
     "equal priority gives the same list every time":
         run(["Donors", "Alumni"], tied=True)[0] == run(["Alumni", "Donors"], tied=True)[0] == "Alumni",
     "stated preference wins the designation": run(["Alumni"], preferred_school="Music", school_attended="Law")[1] == "Music",
+    "on the alumni list, their school comes before a past gift":
+        run(["Alumni"], last_gift_school="Law", school_attended="Music")[1] == "Music",
+    "on the donor list, a past gift comes before their school":
+        run(["Alumni", "Donors"], last_gift_school="Law", school_attended="Music")[1] == "Law",
     "graduate defaults to their own school": run(["Alumni"], school_attended="Law")[1] == "Law",
 }
 for name, ok in tests.items():
