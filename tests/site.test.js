@@ -39,7 +39,7 @@ test('no private files or phone numbers in the repo', () => {
   }
 });
 
-const MATCH = ['200,000+ constituents', 'about 10 campaigns a year', 'Sep 2026 to present', 'Apr 2024 to Sep 2026', 'Apr 2022 to Mar 2024', 'Feb 2020 to Apr 2022',
+const MATCH = ['200,000+ constituents', 'about 10 campaigns a year', 'in 1 day, down from 5 to 6 days', 'Sep 2026 to present', 'Apr 2024 to Sep 2026', 'Apr 2022 to Mar 2024', 'Feb 2020 to Apr 2022',
   'Founder, Automation and Web Tools', 'Data Analyst', 'Associate Director, Digital Ad Marketing', 'Digital Marketing Specialist',
   'a web app and browser extension that checks job posts and fills in applications for the user to review and submit',
   'Helped set KPIs with my supervisor and stakeholders', 'Python (pandas)', 'linkedin.com/in/alfredodominguez1', 'alfredo012017@yahoo.com', '3,200'];

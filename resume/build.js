@@ -49,14 +49,15 @@ const children = [
 
   job('Data Analyst', 'University of Miami', 'Apr 2024 to Sep 2026'),
   bullet('Pulled, segmented and validated lists in SQL for about 10 campaigns a year, the largest with 200,000+ constituents: alumni, parents, faculty, staff, donors and potential donors.'),
+  bullet('Delivered clean lists ready for review in 1 day, down from 5 to 6 days, by reusing my SQL and Python scripts.'),
   bullet('Wrote reusable SQL that removed deceased, do-not-contact, unsubscribed and opted-out people from every campaign list.'),
   bullet('Applied a priority order (alumni, donors, parents, staff) so a person in several groups landed on one list.'),
   bullet('Chose up to 5 funds per letter from each person’s school or giving history, standardized the fund names and made sure none repeated.'),
   bullet('Built custom ask ladders from giving history, and assigned appeal codes that tie each gift to its campaign.'),
   bullet('Cleaned names, addresses, salutations and addressees for individuals and their spouses with Python (pandas) and Excel, and flagged invalid ZIP codes, duplicate addresses and companies listed as people.'),
-  bullet('Delivered up to 5 segments per campaign in 5 days or less, for Giving Day, Giving Tuesday, Homecoming, Fall Appeal, Calendar Year End and Fiscal Year End.'),
+  bullet('Prepared up to 5 segments per campaign, for appeals such as Giving Day, Giving Tuesday, Homecoming, Fall Appeal, Calendar Year End and Fiscal Year End.'),
+  bullet('Caught data quality and list criteria problems before mailings went out, checked teammates’ pulls and live proofs, and trained one person on a three-person team.'),
   bullet('Built Tableau reports for my supervisor on donor count, dollars raised and causes, year over year.'),
-  bullet('Checked teammates’ SQL pulls, reviewed live proofs of letters and emails before release, and trained one person on a three-person team.'),
 
   job('Associate Director, Digital Ad Marketing', 'University of Miami', 'Apr 2022 to Mar 2024'),
   bullet('Oversaw digital data analysis, UTM tracking and paid ad tracking for the Gables and Medical campuses.'),
