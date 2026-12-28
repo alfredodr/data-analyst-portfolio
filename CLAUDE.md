@@ -1,6 +1,6 @@
 # Portfolio of Alfredo J Dominguez
 
-Static portfolio site, one-page resume, and four small SQL and Python projects.
+Static portfolio site, one-page resume, and seven small SQL and Python projects.
 
 ## Commands
 
@@ -19,7 +19,7 @@ Static portfolio site, one-page resume, and four small SQL and Python projects.
 | `site.json` | Live address, repo address and public PostHog key. Analytics is left out while the key is empty |
 | `public/` | The only folder that is deployed |
 | `resume/build.js` | Resume source |
-| `projects/` | Record checks, constituent lists, fund choices, touchpoints, Giving Day |
+| `projects/` | Record checks, constituent lists, fund choices, touchpoints, donor retention, Giving Day, private support (data behind the Tableau dashboard) |
 | `tests/site.test.js` | Page rules match the Python rules, and the page has no private data |
 
 ## Rules

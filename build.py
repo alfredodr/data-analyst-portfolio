@@ -18,6 +18,7 @@ page = page.replace("__POSTHOG_HOST__", site["posthog_host"]).replace("__POSTHOG
 for mark, path in {
     "__LISTS__": "projects/constituent-lists/build_lists.sql",
     "__TOUCH__": "projects/touchpoints/touchpoints.sql",
+    "__RETAIN__": "projects/donor-retention/retention.sql",
 }.items():
     page = page.replace(mark, html.escape((ROOT / path).read_text(encoding="utf-8")))
 (ROOT / "public/index.html").write_text(page, encoding="utf-8", newline="\n")

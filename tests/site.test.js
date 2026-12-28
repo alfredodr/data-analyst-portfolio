@@ -20,6 +20,14 @@ for (const c of data.cases)
     for (const k in c) if (k in got) assert.deepStrictEqual(got[k], c[k], k);
   });
 
+test('the ask ladder runs from the highest amount to the lowest', () => {
+  const code = page.match(/const nice=[\s\S]*?const amounts=.*\n/)[0];
+  const ask = new Function('given', 'last', 'const $=()=>({value:last});' + code + 'return amounts()');
+  assert.deepStrictEqual(ask(0, 100), [100, 50, 25]);
+  assert.deepStrictEqual(ask(1, 100), [200, 150, 100]);
+  for (let g = 25; g <= 1000; g += 25) { const [a, b, c] = ask(1, g); assert.ok(a > b && b > c, 'last gift ' + g); }
+});
+
 const PHONE = /(?<![\d.-])\(?\d{3}\)?[-. ]\d{3}[-. ]\d{4}(?!\d)/;
 test('no unfilled markers on the page', () => assert.ok(!/__[A-Z]+__/.test(page)));
 test('files on the page exist in public', () => {
@@ -42,7 +50,9 @@ test('no private files or phone numbers in the repo', () => {
 const MATCH = ['200,000+ constituents', 'about 10 campaigns a year', 'in 1 day, down from 5 to 6 days', 'Sep 2026 to present', 'Apr 2024 to Sep 2026', 'Apr 2022 to Mar 2024', 'Feb 2020 to Apr 2022',
   'Founder, Automation and Web Tools', 'Data Analyst II', 'Associate Director, Digital Ad Marketing', 'Digital Marketing Specialist',
   'a web app and browser extension that checks job posts and fills in applications for the user to review and submit',
-  'Helped set KPIs with my supervisor and stakeholders', 'Python (pandas)', 'Blackbaud CRM', 'linkedin.com/in/alfredodominguez1', 'alfredo012017@yahoo.com', '3,200'];
+  'Helped set KPIs with my supervisor and stakeholders', 'Python (pandas)', 'Blackbaud CRM',
+  'data criteria, set by stakeholders', 'suggest changes for future campaigns', 'landing pages', 'Google Analytics (GA4)', 'full lead tracking',
+  'donor retention across fiscal years', 'Tracks site use with PostHog', 'linkedin.com/in/alfredodominguez1', 'alfredo012017@yahoo.com', '3,200'];
 test('the Word resume matches the page and has no phone number', async () => {
   const zip = await require('jszip').loadAsync(fs.readFileSync(path.join(root, 'resume/Alfredo_Dominguez_Resume.docx')));
   const text = (await zip.file('word/document.xml').async('string')).replace(/<w:tab\/>/g, ' ').replace(/<\/w:p>/g, '\n').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&');

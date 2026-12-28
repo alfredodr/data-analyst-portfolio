@@ -113,7 +113,7 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--blue)}
 /* folds */
 details{border-top:1px solid var(--line)}summary{cursor:pointer;font-weight:600;min-height:48px;display:flex;align-items:center;gap:12px;list-style:none}summary::-webkit-details-marker{display:none}
 summary::after{content:"+";margin-inline-start:auto;font-size:22px}details[open]>summary::after{content:"\2013"}
-.code{margin-top:32px;padding-top:4px}.repo{display:inline-block;margin-top:16px;padding-block:6px;font-weight:600}
+.code{margin-top:32px;padding-top:4px}.repo{display:inline-block;margin:16px 28px 0 0;padding-block:6px;font-weight:600}
 pre{overflow-x:auto;background:#131a26;color:#eef1f6;padding:20px;font:14px/1.6 ui-monospace,Menlo,Consolas,monospace;margin:12px 0 0}
 @media(min-width:821px){.fold{border:0}.fold>summary{min-height:0;cursor:default;pointer-events:none}.fold>summary::after{content:none!important}.fold>summary.mob{display:none}}
 
@@ -187,7 +187,7 @@ nav{gap:16px;padding-block:6px;font-size:15px}nav .wide{display:none}
 <section id="lists"><div class="in">
 <p class="step">Step 2 of 3: choose the list</p>
 <h2>One person, one list</h2>
-<p class="lead">Someone can be a graduate, a parent and a donor. A priority order gives them one request, and none if they opted out. A couple gets one letter, not two.</p>
+<p class="lead">Someone can be a graduate, a parent and a donor. Stakeholders set a priority order for each campaign, so that person gets one request, and none if they opted out. A couple gets one letter, not two.</p>
 <div class="two">
 <div><fieldset id="roles"><legend>This person is</legend></fieldset><fieldset id="flags"><legend>Their record says</legend></fieldset></div>
 <div><div class="seg" role="group" aria-label="Campaign priority"><button type="button" id="o2" aria-pressed="true">Alumni first</button><button type="button" id="o1" aria-pressed="false">Donors first</button></div>
@@ -243,7 +243,7 @@ ORDER BY k.id;
 <section id="ask-section" class="panel"><div class="in">
 <p class="step">Step 3 of 3: set the ask and read the proof</p>
 <h2>The right ask and the right funds</h2>
-<p class="lead">The amounts fit a person’s giving history. The funds fit their school or past gifts, up to 5 per letter, with no repeats. Then I reviewed live proofs before release.</p>
+<p class="lead">The amounts fit a person’s giving history. Each campaign’s criteria set the funds, by school or past gifts, up to 5 per letter with no repeats. Then I reviewed live proofs before release.</p>
 <div class="two">
 <div><div class="seg" role="group" aria-label="Giving history"><button type="button" id="g1" aria-pressed="true">Has given before</button><button type="button" id="g2" aria-pressed="false">Never given</button></div>
 <div><label for="amt" id="amtl" style="font-weight:600"></label><input type="range" id="amt" min="25" max="1000" step="25" value="100"></div>
@@ -298,6 +298,50 @@ GROUP BY channel
 ORDER BY donors DESC, channel;
 </code></pre></details>
 <a class="repo" href="https://github.com/alfredodr/data-analyst-portfolio/tree/main/projects/touchpoints">SQL and tests on GitHub</a>
+<details class="code"><summary>How I measure donor retention</summary><p>Each donor is new, retained or reactivated in each fiscal year. The retention rate is retained donors divided by everyone who gave the year before. I wrote this query for this site and tested it on small hand-checked cases. It uses no university data.</p><pre tabindex="0" role="region" aria-label="SQL for donor retention"><code>-- Is each donor new, retained or reactivated each fiscal year, and what share of last year&#x27;s donors gave again?
+-- Example query written for this portfolio. Table and column names are not the university&#x27;s.
+--
+-- Rules
+--   The fiscal year starts on June 1 and is named for the year it ends: June 1, 2024 is in fiscal year 2025.
+--   New: first gift ever. Retained: also gave the year before. Reactivated: gave before, but not the year before.
+--   Lapsed: gave the year before, but not this year.
+--   Retention rate: retained donors divided by everyone who gave the year before.
+--   Event registrations are not gifts. Several gifts in one year count as one donor.
+-- Limits: &quot;new&quot; is only right if the table holds every past gift, and the latest year is only final once it has ended.
+
+WITH donor_years AS (                        -- one row per donor per fiscal year with a gift
+    SELECT DISTINCT constituent_id,
+           CAST(SUBSTR(gift_date, 1, 4) AS INTEGER)
+             + CASE WHEN SUBSTR(gift_date, 6, 2) &gt;= &#x27;06&#x27; THEN 1 ELSE 0 END AS fiscal_year
+    FROM transactions
+    WHERE type = &#x27;gift&#x27;
+),
+labeled AS (
+    SELECT fiscal_year,
+           CASE LAG(fiscal_year) OVER (PARTITION BY constituent_id ORDER BY fiscal_year)
+               WHEN fiscal_year - 1 THEN &#x27;retained&#x27;
+               ELSE CASE WHEN ROW_NUMBER() OVER (PARTITION BY constituent_id ORDER BY fiscal_year) = 1
+                         THEN &#x27;new&#x27; ELSE &#x27;reactivated&#x27; END
+           END AS status
+    FROM donor_years
+),
+by_year AS (
+    SELECT fiscal_year,
+           COUNT(*)                                                 AS donors,
+           SUM(CASE WHEN status = &#x27;new&#x27; THEN 1 ELSE 0 END)          AS new_donors,
+           SUM(CASE WHEN status = &#x27;retained&#x27; THEN 1 ELSE 0 END)     AS retained,
+           SUM(CASE WHEN status = &#x27;reactivated&#x27; THEN 1 ELSE 0 END)  AS reactivated
+    FROM labeled
+    GROUP BY fiscal_year
+)
+SELECT y.fiscal_year, y.donors, y.new_donors, y.retained, y.reactivated,
+       p.donors - y.retained                        AS lapsed,
+       ROUND(100.0 * y.retained / p.donors, 1)      AS retention_rate
+FROM by_year y
+LEFT JOIN by_year p ON p.fiscal_year = y.fiscal_year - 1   -- empty when nobody gave the year before
+ORDER BY y.fiscal_year;
+</code></pre></details>
+<a class="repo" href="https://github.com/alfredodr/data-analyst-portfolio/tree/main/projects/donor-retention">Retention SQL and tests on GitHub</a>
 </div></section>
 
 <section id="giving" class="panel"><div class="in">
@@ -309,32 +353,36 @@ ORDER BY donors DESC, channel;
 <p><b>My recommendation:</b> use the updated total and state its date. Compare donors with donors: they rose about 55%, from more than 2,070 to more than 3,200.</p></div>
 <div><ul class="bars" id="bars" aria-label="Giving Day dollars raised by year"></ul><p class="small soft">Dollars raised, from figures the university published. A plus sign means “more than”. No totals were published for 2023 or 2025, and there was no 2024 event. These are university-wide results, not mine alone. Sources: <a href="https://news.miami.edu/philanthropy/_assets/pdf/dcomm-0619-02-impact-newsletter-2019-v8.pdf">2019</a>, <a href="https://presidents-report.miami.edu/2021/philanthropy/index.html">2020</a>, <a href="https://news.miami.edu/alumni/stories/2021/11/canes-come-together-to-support-the-u-on-giving-day.html">2021 first</a>, <a href="https://news.miami.edu/alumni/stories/2022/09/onedayoneu-harnesses-the-collective-power-of-giving.html">2021 updated</a>, <a href="https://www.magazine.miami.edu/_assets/pdf/miami-magazine-winter-2022.pdf">2022</a>, <a href="https://www.alumni.miami.edu/connect/giving-day/index.html">2026</a></p></div>
 </div>
-<a class="repo" href="https://github.com/alfredodr/data-analyst-portfolio/tree/main/projects/giving-day">Data, sources and SQL on GitHub</a>
+<p style="margin-top:22px"><b>The wider picture:</b> Giving Day brings in about 1% of a year’s private support. The University’s yearly average grew 40% between 2010-15 and 2019-24, close to the 42% median of 39 private research universities. Source: <a href="https://educationdata.urban.org/documentation/colleges.html">federal IPEDS data</a>, which counts private gifts, grants and contracts.</p>
+<a class="repo" href="https://public.tableau.com/views/PrivatesupportattheUniversityofMiamiand38peers/PrivatesupportMiamiandpeers">Tableau dashboard: Miami and 38 peers</a>
+<a class="repo" href="https://github.com/alfredodr/data-analyst-portfolio/tree/main/projects/private-support">Dashboard data and Python on GitHub</a>
+<a class="repo" href="https://github.com/alfredodr/data-analyst-portfolio/tree/main/projects/giving-day">Giving Day data and SQL on GitHub</a>
 </div></section>
 
 <section id="experience"><div class="in"><h2 style="margin-bottom:28px">Experience</h2>
 <div class="job"><b>Sep 2026 to present</b><div><h3>Founder, Automation and Web Tools</h3><p class="soft">Aldo Digital Labs</p>
-<ul><li>Built and launched <a href="https://rolewind.com">Rolewind</a>, a web app and browser extension that checks job posts and fills in applications for the user to review and submit</li></ul></div></div>
+<ul><li>Built and launched <a href="https://rolewind.com">Rolewind</a>, a web app and browser extension that checks job posts and fills in applications for the user to review and submit. Tracks site use with PostHog</li></ul></div></div>
 <div class="job"><b>Apr 2024 to Sep 2026</b><div><h3>Data Analyst II</h3><p class="soft">University of Miami</p>
-<ul><li>Pulled, segmented and validated lists in SQL for about 10 campaigns a year, the largest with 200,000+ constituents</li>
+<ul><li>Pulled, segmented and validated lists in SQL Server for about 10 campaigns a year, the largest with 200,000+ constituents</li>
 <li>Delivered clean lists ready for review in 1 day, down from 5 to 6 days, by bringing SQL and Python scripts to a team that worked in Blackbaud CRM and Excel</li>
-<li>Wrote reusable SQL that removed deceased, do-not-contact, unsubscribed and opted-out people from every campaign list</li>
-<li>Applied a priority order (alumni, donors, parents, staff) so a person in several groups landed on one list</li></ul>
+<li>Analyzed giving in SQL by fiscal year, campaign, appeal and designation, and donor retention across fiscal years, with event registrations filtered out of the gift data</li>
+<li>Wrote reusable SQL that removed deceased, do-not-contact, unsubscribed and opted-out people from every campaign list</li></ul>
 <details class="fold more" open><summary class="mob">More from this role</summary><ul>
-<li>Chose up to 5 funds per letter from each person’s school or giving history, standardized the fund names and made sure none repeated</li>
-<li>Built custom ask ladders from giving history, and assigned appeal codes that tie each gift to its campaign</li>
-<li>Cleaned names, professional titles, addresses and salutations for individuals and their spouses with Python (pandas) and Excel, and left off spouses who had opted out</li>
-<li>Caught data quality and list criteria problems before mailings went out, checked teammates’ pulls and live proofs, and trained one person on a three-person team</li>
-<li>Built Tableau reports for my supervisor on donor count, dollars raised and causes, year over year</li></ul>
-<p class="t">Campaigns: Fall Appeal, Calendar Year End, Fiscal Year End, Giving Day, Giving Tuesday, Homecoming, UM License Plate. Tools: SQL Server, Python, Excel, Blackbaud CRM, Tableau.</p></details></div></div>
+<li>Followed each campaign’s data criteria, set by stakeholders, including up to 5 funds per letter, and made sure fund names were standard and none repeated</li>
+<li>Built custom ask ladders from giving history</li>
+<li>Cleaned names, professional titles and addresses, and built addressees and salutations, for individuals and their spouses with Python (pandas) and Excel, and left off spouses who had opted out</li>
+<li>Caught data quality and list criteria problems before mailings went out by reviewing data requests and live proofs, and trained a new hire</li>
+<li>Built Tableau reports to analyze year over year performance and suggest changes for future campaigns</li></ul></details></div></div>
 <div class="job"><b>Apr 2022 to Mar 2024</b><div><h3>Associate Director, Digital Ad Marketing</h3><p class="soft">University of Miami</p>
 <details class="fold" open><summary class="mob">What I did</summary><ul><li>Oversaw digital data analysis, UTM tracking and paid ad tracking for the Gables and Medical campuses</li>
 <li>Set up and tracked Google Ads and Facebook Ads for annual campaigns, led by Giving Day and Homecoming</li>
+<li>Set up full lead tracking between the database and Google Ads, Facebook Ads and Twitter Ads, and was the main contact for tracking ad performance</li>
+<li>Created landing pages and tracked website activity with Google Analytics (GA4) and Google Tag Manager</li>
 <li>Tracked UM License Plate requests from Google and Facebook ads through to form submission in Qualtrics</li>
 <li>Helped set KPIs with my supervisor and stakeholders, and analyzed audiences and conversion funnels</li></ul>
 <p class="t">Tools: Google Analytics, Google Tag Manager, Google Ads, Facebook Ads, Twitter Ads, Search Console, Microsoft Clarity, Semrush, Supermetrics, Simpli.fi, Qualtrics, Cvent, Localist.</p></details></div></div>
 <div class="job"><b>Feb 2020 to Apr 2022</b><div><h3>Digital Marketing Specialist</h3><p class="soft">Univista Insurance</p>
-<details class="fold" open><summary class="mob">What I did</summary><ul><li>Measured results across Google, Facebook, Microsoft, email, SEM and SEO</li><li>Built recurring reports, investigated performance issues and presented findings to stakeholders</li></ul></details></div></div>
+<details class="fold" open><summary class="mob">What I did</summary><ul><li>Measured results across Google, Facebook, Microsoft, email, SEM and SEO</li><li>Created landing pages and tracked website activity with Google Analytics (GA4) and Google Tag Manager</li><li>Built recurring reports, investigated performance issues and presented findings to stakeholders</li></ul></details></div></div>
 <div class="end"><div><b>Education</b>Bachelor’s degree in Computer Science, University of Sancti Spiritus, Cuba</div><div><b>Languages</b>English and Spanish</div><div><b>Professional development</b>CASE conferences and webinars, data visualization conferences, university data and compliance training</div></div>
 </div></section>
 </main>
@@ -493,11 +541,11 @@ $('roles').onchange=()=>{given=+$('r0').checked;place();ladder()};$('flags').onc
 
 /* step 3: ask ladder and proof */
 const nice=v=>v<100?Math.round(v/5)*5:v<500?Math.round(v/25)*25:Math.round(v/50)*50,money=v=>'$'+v.toLocaleString('en-US');
-const amounts=()=>{const g=+$('amt').value;return given?[g,nice(g*1.5),nice(g*2)]:[25,50,100]};
+const amounts=()=>{const g=+$('amt').value;return given?[nice(g*2),nice(g*1.5),g]:[100,50,25]};
 const ladder=()=>{
   const g=money(+$('amt').value);$('amt').disabled=!given;$('amt').setAttribute('aria-valuetext',g);
   $('amtl').textContent=given?'Last gift: '+g:'No last gift on record';
-  $('asks').textContent=(given?'Example ladder: last gift, 1.5 times and 2 times, rounded.':'Example starting amounts for a first gift.')+' Each real campaign set its own amounts.';
+  $('asks').textContent=(given?'Example ladder, highest ask first: 2 times the last gift, 1.5 times, then the last gift, rounded.':'Example starting amounts for a first gift, highest ask first.')+' Each real campaign set its own amounts.';
   press('g1','g2',!!given);proof()
 };
 const proof=()=>{
