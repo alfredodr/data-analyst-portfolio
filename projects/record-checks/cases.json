@@ -1,11 +1,11 @@
 {
-"base": {"first": "Jordan", "last": "Sample", "spouse_first": "", "spouse_last": "", "spouse_flag": "", "address": "100 Example Street", "city": "Miami", "state": "FL", "zip": "33146", "salutation": "Jordan"},
+"base": {"title": "", "first": "Jordan", "last": "Sample", "spouse_title": "", "spouse_first": "", "spouse_last": "", "spouse_flag": "", "address": "100 Example Street", "city": "Miami", "state": "FL", "zip": "33146", "country": "", "salutation": "Jordan"},
 "cases": [
 {"n": "suffix, title and middle initial move to their own columns", "r": {"first": "Dr. Jordan A.", "last": "Sample Jr.", "salutation": "Dr. Sample"}, "name": ["Dr.", "Jordan", "A", "Sample", "Jr."], "addressee": "Dr. Jordan A. Sample Jr.", "salutation": "Dr. Sample", "status": "Ready to mail", "issues": []},
 {"n": "MD after a comma is a title", "r": {"last": "Sample, MD", "salutation": ""}, "name": ["MD", "Jordan", "", "Sample", ""], "addressee": "Jordan Sample, MD", "salutation": "Dr. Sample", "status": "Ready to mail", "issues": []},
 {"n": "Dr. and MD are both kept, but only one is printed", "r": {"first": "Dr. Jordan", "last": "Sample, MD"}, "name": ["Dr., MD", "Jordan", "", "Sample", ""], "addressee": "Jordan Sample, MD", "status": "Ready to mail", "issues": []},
-{"n": "courtesy title is removed", "r": {"first": "Mr. Jordan", "salutation": "Mr. Sample"}, "name": ["", "Jordan", "", "Sample", ""], "salutation": "Jordan", "fixes": ["Courtesy title removed", "Salutation rebuilt"], "status": "Ready to mail", "issues": []},
-{"n": "religious courtesy title is removed", "r": {"first": "Brother Jordan"}, "name": ["", "Jordan", "", "Sample", ""], "fixes": ["Courtesy title removed"], "status": "Ready to mail", "issues": []},
+{"n": "courtesy title is removed", "r": {"first": "Mr. Jordan", "salutation": "Mr. Sample"}, "name": ["", "Jordan", "", "Sample", ""], "salutation": "Jordan", "fixes": ["Title Mr. removed", "Salutation rebuilt"], "status": "Ready to mail", "issues": []},
+{"n": "religious courtesy title is removed", "r": {"first": "Brother Jordan"}, "name": ["", "Jordan", "", "Sample", ""], "fixes": ["Title Brother removed"], "status": "Ready to mail", "issues": []},
 {"n": "one-letter first name uses the letter and last name", "r": {"first": "J", "salutation": "J"}, "name": ["", "J", "", "Sample", ""], "addressee": "J. Sample", "salutation": "J. Sample", "status": "Ready to mail", "issues": []},
 {"n": "one-character salutation is rebuilt", "r": {"salutation": "J"}, "salutation": "Jordan", "fixes": ["Salutation rebuilt"], "status": "Ready to mail", "issues": []},
 {"n": "nickname in the salutation is kept", "r": {"salutation": "Jordy"}, "salutation": "Jordy", "fixes": [], "status": "Ready to mail", "issues": []},
@@ -41,6 +41,22 @@
 {"n": "house number with a unit is fine", "r": {"address": "100 Example Street Apt 4B", "city": "Coral Gables", "state": "fl", "zip": "33146-1234"}, "status": "Ready to mail", "issues": []},
 {"n": "12345 is a real ZIP code", "r": {"state": "NY", "city": "Schenectady", "zip": "12345"}, "status": "Ready to mail", "issues": []},
 {"n": "city name with an accent", "r": {"city": "Cañon City", "state": "CO", "zip": "81212"}, "status": "Ready to mail", "issues": []},
-{"n": "military address", "r": {"city": "APO", "state": "AE", "zip": "09001"}, "status": "Ready to mail", "issues": []}
+{"n": "professional title in the title column is kept", "r": {"title": "DR", "salutation": ""}, "name": ["Dr.", "Jordan", "", "Sample", ""], "addressee": "Dr. Jordan Sample", "salutation": "Dr. Sample", "fixes": ["Professional title Dr. kept", "Salutation rebuilt"], "status": "Ready to mail", "issues": []},
+{"n": "title that is not professional is removed", "r": {"title": "Ms."}, "name": ["", "Jordan", "", "Sample", ""], "addressee": "Jordan Sample", "fixes": ["Title Ms. removed"], "status": "Ready to mail", "issues": []},
+{"n": "any other title that is not professional is removed", "r": {"title": "Brother"}, "addressee": "Jordan Sample", "fixes": ["Title Brother removed"], "status": "Ready to mail", "issues": []},
+{"n": "doctor with a one-letter first name", "r": {"title": "Dr.", "first": "J", "salutation": "J"}, "addressee": "Dr. J. Sample", "salutation": "Dr. Sample", "status": "Ready to mail", "issues": []},
+{"n": "a nurse is greeted by first name", "r": {"title": "RN"}, "addressee": "Jordan Sample, RN", "salutation": "Jordan", "status": "Ready to mail", "issues": []},
+{"n": "JD can be a first name and Do a last name", "r": {"first": "JD", "last": "Do", "salutation": "JD"}, "name": ["", "JD", "", "Do", ""], "fixes": [], "status": "Ready to mail", "issues": []},
+{"n": "doctor with a spouse whose title is not professional", "r": {"title": "Dr.", "spouse_title": "Mr.", "spouse_first": "Alex", "spouse_last": "Rivera"}, "addressee": "Dr. Jordan Sample and Alex Rivera", "salutation": "Dr. Sample and Alex", "fixes": ["Professional title Dr. kept", "Spouse: title Mr. removed", "Salutation rebuilt"], "status": "Ready to mail", "issues": []},
+{"n": "military address is excluded", "r": {"city": "APO", "state": "AE", "zip": "09001"}, "status": "Exclude", "issues": ["Outside the mailing area: military address"]},
+{"n": "military city with a wrong state is excluded", "r": {"city": "fpo"}, "status": "Exclude", "issues": ["Outside the mailing area: military address"]},
+{"n": "Puerto Rico is excluded", "r": {"city": "San Juan", "state": "PR", "zip": "00901"}, "status": "Exclude", "issues": ["Outside the mailing area: Puerto Rico"]},
+{"n": "Hawaii is excluded", "r": {"city": "Honolulu", "state": "HI", "zip": "96813"}, "status": "Exclude", "issues": ["Outside the mailing area: Hawaii"]},
+{"n": "other US territory is excluded", "r": {"city": "Tamuning", "state": "GU", "zip": "96913"}, "status": "Exclude", "issues": ["Outside the mailing area: US territory"]},
+{"n": "another country is excluded", "r": {"city": "Toronto", "state": "ON", "zip": "M5H 2N2", "country": "Canada"}, "status": "Exclude", "issues": ["Address is outside the United States"]},
+{"n": "United States can be written several ways", "r": {"country": "U.S.A."}, "status": "Ready to mail", "issues": []},
+{"n": "state code that does not exist is excluded", "r": {"state": "ZZ"}, "status": "Exclude", "issues": ["State is not valid"]},
+{"n": "state written out is held for correction", "r": {"state": "Florida"}, "status": "Hold for correction", "issues": ["State is not valid"]},
+{"n": "the organization's own address is excluded", "r": {"address": "Example University, 5 Campus Drive"}, "status": "Exclude", "issues": ["The organization's own address"]}
 ]
 }

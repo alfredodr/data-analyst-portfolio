@@ -7,9 +7,11 @@ import re
 import unicodedata
 
 SUFFIXES = {"JR": "Jr.", "SR": "Sr.", "II": "II", "III": "III", "IV": "IV"}
-TITLES = {"DR": "Dr.", "PROF": "Prof.", "MD": "MD", "PHD": "PhD", "DDS": "DDS", "ESQ": "Esq."}   # professional, kept
+TITLES = {"DR": "Dr.", "PROF": "Prof.", "MD": "MD", "PHD": "PhD", "DDS": "DDS", "ESQ": "Esq."}   # professional, kept anywhere
+# Kept only in the title column. In a name column these can be real names, such as JD or Do.
+COLUMN_TITLES = {**TITLES, "DMD": "DMD", "DO": "DO", "DVM": "DVM", "EDD": "EdD", "PHARMD": "PharmD", "JD": "JD", "RN": "RN", "CPA": "CPA"}
 COURTESY = {"MR", "MRS", "MS", "MISS", "MX", "BROTHER", "SISTER"}                                # removed
-DOCTORS = {"Dr.", "MD", "PhD", "DDS"}
+DOCTORS = {"Dr.", "MD", "PhD", "DDS", "DMD", "DO", "DVM", "EdD", "PharmD"}
 # Null and Test are also real surnames. That is why these are held, not deleted.
 PLACEHOLDERS = {"unknown", "n/a", "none", "null", "test", "anonymous"}
 JOINT = r"&|\+|\band\b"
@@ -17,14 +19,18 @@ BROKEN = r"Ã[^A-Za-z\s]|â€|\ufffd"                       # an accent saved w
 DECEASED = r"\bestate of\b|\bdeceased\b"
 COMPANY = r"\b(inc|llc|corp|corporation|company|foundation|trust|ltd)\b"
 INSTITUTION = r"\b(correctional|detention|penitentiary|prison|jail|rehab|rehabilitation)\b"
+CAMPUS = r"\b(example university|campus box)\b"         # placeholder: put your organization's own addresses here
 UNIT_ONLY = r"^\s*(?:(?:apt|apartment|unit|suite|ste)\b\.?|#)\s*[\w-]*\s*$"
 FAKE_ZIPS = {"00000", "11111", "99999"}   # 12345 is real: Schenectady, NY
-# First digit of the ZIP code expected for each state, territory and military region.
+US = {"", "US", "USA", "UNITED STATES", "UNITED STATES OF AMERICA"}   # blank means the source had no country
+NOT_MAILED = {**dict.fromkeys(("AA", "AE", "AP"), "military address"), "HI": "Hawaii", "PR": "Puerto Rico",
+              **dict.fromkeys(("AS", "GU", "MP", "VI"), "US territory")}
+# First digit of the ZIP code expected for each state on the mailing list.
 # A few real ZIP codes cross state lines, so a mismatch is held for a person to check, not deleted.
 ZIP_START = {s: d for d, states in {
-    "0": "CT MA ME NH NJ RI VT PR VI AE", "1": "DE NY PA", "2": "DC MD NC SC VA WV", "3": "AL FL GA MS TN AA",
+    "0": "CT MA ME NH NJ RI VT", "1": "DE NY PA", "2": "DC MD NC SC VA WV", "3": "AL FL GA MS TN",
     "4": "IN KY MI OH", "5": "IA MN MT ND SD WI", "6": "IL KS MO NE", "7": "AR LA OK TX",
-    "8": "AZ CO ID NM NV UT WY", "9": "AK CA HI OR WA GU AS MP AP"}.items() for s in states.split()}
+    "8": "AZ CO ID NM NV UT WY", "9": "AK CA OR WA"}.items() for s in states.split()}
 
 
 def key(word):
@@ -37,10 +43,20 @@ def proper(text):
     return re.sub(r"(^|[ \-])Mc([^\W\d_])", lambda m: m[1] + "Mc" + m[2].upper(), text)
 
 
-def clean_name(first, last):
+def clean_name(title, first, last):
     """Return (name columns, corrections made, problems to hold)."""
     out = {"title": "", "first": "", "middle": "", "last": "", "suffix": ""}
     fixes, issues = [], []
+    for word in re.split(r"[\s,&/]+", title):
+        k = key(word)
+        if k in COLUMN_TITLES:
+            if COLUMN_TITLES[k] not in out["title"].split(", "):
+                out["title"] = ", ".join(filter(None, [out["title"], COLUMN_TITLES[k]]))
+        elif k and k != "AND":                      # any title that is not professional
+            fixes.append(f"Title {word} removed")
+    if out["title"]:
+        fixes.append(f'Professional title {out["title"]} kept')
+    on_file = out["title"]
     first, last = (unicodedata.normalize("NFC", t) for t in (first, last))
     bare = re.sub(r"[\"“(][^\"”)]*[\"”)]", " ", first)
     if bare != first:
@@ -52,10 +68,10 @@ def clean_name(first, last):
             if k in SUFFIXES:
                 out["suffix"] = SUFFIXES[k]
             elif k in TITLES:
-                if TITLES[k] not in out["title"]:
+                if TITLES[k] not in out["title"].split(", "):
                     out["title"] = ", ".join(filter(None, [out["title"], TITLES[k]]))
             elif k in COURTESY and column == "first" and not keep:
-                fixes.append("Courtesy title removed")
+                fixes.append(f"Title {word} removed")
             elif column == "first" and keep and len(k) == 1 and k.isalpha():
                 out["middle"] = k
             else:
@@ -65,7 +81,8 @@ def clean_name(first, last):
             value = proper(value)
             fixes.append("Capital letters corrected")
         out[column] = value
-    moved = [label for column, label in (("title", "title"), ("middle", "middle initial"), ("suffix", "suffix")) if out[column]]
+    moved = [label for column, label in (("title", "title"), ("middle", "middle initial"), ("suffix", "suffix"))
+             if out[column] and not (column == "title" and out["title"] == on_file)]
     if moved:
         fixes.append("Moved to its own column: " + ", ".join(moved))
 
@@ -129,7 +146,7 @@ def names_for_letter(person, spouse):
 
 def check(r):
     """Return name, spouse, addressee, salutation, fixes, issues and status."""
-    name, fixes, issues = clean_name(r["first"], r["last"])
+    name, fixes, issues = clean_name(r.get("title", ""), r["first"], r["last"])
     text = f'{r["first"]} {r["last"]}'
     if re.search(COMPANY, text, re.I):
         issues.insert(0, "Company listed as an individual")
@@ -140,7 +157,7 @@ def check(r):
         if reason:                                  # opted out, do not contact or deceased
             fixes.append(f"Spouse left off: {reason}")
         else:
-            spouse, more_fixes, more_issues = clean_name(r.get("spouse_first", ""), r.get("spouse_last", ""))
+            spouse, more_fixes, more_issues = clean_name(r.get("spouse_title", ""), r.get("spouse_first", ""), r.get("spouse_last", ""))
             if (spouse["first"], spouse["last"]) == (name["first"], name["last"]):
                 more_issues.append("Same person as the main record")
             fixes += ["Spouse: " + t[0].lower() + t[1:] for t in more_fixes]
@@ -155,6 +172,8 @@ def check(r):
         fixes.append("Salutation rebuilt")
 
     state, zip5 = r["state"].strip().upper(), r["zip"].strip()[:5]
+    country = r.get("country", "").replace(".", "").strip().upper()
+    military = re.fullmatch(r"[ADF]PO", r["city"].strip(), re.I)
     if not r["address"].strip():
         issues.append("Address line 1 is missing")
     elif re.match(UNIT_ONLY, r["address"], re.I):
@@ -177,5 +196,13 @@ def check(r):
         issues, status = ["Name shows the person is deceased"], "Exclude"
     elif re.search(INSTITUTION, r["address"], re.I):
         issues, status = ["Institutional address"], "Exclude"
+    elif re.search(CAMPUS, r["address"], re.I):
+        issues, status = ["The organization's own address"], "Exclude"
+    elif country not in US:
+        issues, status = ["Address is outside the United States"], "Exclude"
+    elif military or state in NOT_MAILED:
+        issues, status = ["Outside the mailing area: " + ("military address" if military else NOT_MAILED[state])], "Exclude"
+    elif re.fullmatch(r"[A-Z]{2}", state) and state not in ZIP_START:
+        issues, status = ["State is not valid"], "Exclude"
     return {"name": name, "spouse": spouse, "addressee": addressee, "salutation": salutation,
             "fixes": fixes, "issues": issues, "status": status}

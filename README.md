@@ -8,7 +8,7 @@ Marketing and fundraising data analyst. I build and check campaign lists of 200,
 
 | Project | Question | What it shows |
 |---|---|---|
-| [Record checks](projects/record-checks) | Is this record ready to mail, and how should the envelope name a person and their spouse? | Python rules for names, titles, couples, addresses and salutations, with 41 test cases |
+| [Record checks](projects/record-checks) | Is this record ready to mail, and how should the envelope name a person and their spouse? | Python rules for names, titles, couples, addresses and salutations, with 57 test cases. A pandas script runs them on a whole list |
 | [Constituent lists](projects/constituent-lists) | How do you give each person one list, and each couple one letter? | SQL with CTEs, `ROW_NUMBER` and exclusion rules, with one test per situation |
 | [Fund choices](projects/fund-choices) | Which funds should one letter offer? | Python that standardizes fund names, orders them by school or giving history, and never repeats one |
 | [Touchpoints](projects/touchpoints) | How many times is a donor contacted before a first gift, and which channel comes last? | SQL window functions, a stated rule for ties, and donors with no earlier contact kept in |
@@ -26,6 +26,7 @@ Needs Node 22 or newer and Python 3.10 or newer.
     pip install -r requirements.txt
     npm test                              # page, resume and project tests
     python projects/giving-day/run.py     # prints the Giving Day results
+    cd projects/record-checks && python clean_list.py sample_list.csv output   # cleans the made-up sample list
 
 ## Website
 

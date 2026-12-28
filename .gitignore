@@ -8,3 +8,5 @@ private/
 CLAUDE.local.md
 PROMPT.md
 data/
+*.ipynb
+projects/record-checks/output/

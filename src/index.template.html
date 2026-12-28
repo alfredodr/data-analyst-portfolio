@@ -94,7 +94,7 @@ nav a{text-decoration:none;padding-block:9px}nav a:hover{text-decoration:underli
 
 /* controls */
 .seg{display:flex;flex-wrap:wrap;gap:8px}.seg button{font-weight:600;font-size:15px;min-height:44px;padding:8px 14px;border:1px solid var(--edge);background:none;cursor:pointer}.seg button:hover{border-color:var(--ink)}.seg button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-.form{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}.form label{font-size:14.5px;font-weight:600;grid-column:span 3}.form .w6{grid-column:span 6}.form .w2{grid-column:span 2}
+.form{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}.form label{font-size:14.5px;font-weight:600;grid-column:span 3}.form .w4{grid-column:span 4}.form .w2{grid-column:span 2}
 .form input,.form select{display:block;width:100%;font-size:16px;font-weight:400;height:46px;margin-top:4px;padding:0 12px;border:1px solid var(--edge);background:var(--bg)}
 .stat{font-size:22px;font-weight:800;padding:12px 18px;color:var(--on);background:var(--ok)}.stat.h{background:var(--bad)}
 .cols{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:1px solid var(--line);background:var(--bg)}.cols div{padding:10px 12px;border-inline-start:1px solid var(--line);overflow-wrap:anywhere}.cols div:first-child{border:0}.cols small{display:block;font-size:13px;color:var(--soft)}.cols b{display:block;min-height:27px}.cols .mv b{color:var(--blue)}
@@ -171,17 +171,17 @@ nav{gap:16px;padding-block:6px;font-size:15px}nav .wide{display:none}
 <div>
 <div class="seg" id="ex" role="group" aria-label="Example records"></div>
 <details class="fold" open><summary class="mob">Edit this record</summary>
-<div class="form"><label>First name<input id="i-first" autocomplete="off"></label><label>Last name<input id="i-last" autocomplete="off"></label><label class="w2">Spouse first<input id="i-spouse_first" autocomplete="off"></label><label class="w2">Spouse last<input id="i-spouse_last" autocomplete="off"></label><label class="w2">Spouse status<select id="i-spouse_flag"><option value="">Can contact</option><option>opted out</option><option>do not contact</option><option>deceased</option></select></label><label class="w6">Address line 1<input id="i-address" autocomplete="off"></label><label class="w2">City<input id="i-city" autocomplete="off"></label><label class="w2">State<input id="i-state" autocomplete="off"></label><label class="w2">ZIP<input id="i-zip" inputmode="numeric" autocomplete="off"></label><label class="w6">Salutation<input id="i-salutation" autocomplete="off"></label></div>
+<div class="form"><label class="w2">Title<input id="i-title" autocomplete="off"></label><label class="w2">First name<input id="i-first" autocomplete="off"></label><label class="w2">Last name<input id="i-last" autocomplete="off"></label><label class="w2">Spouse title<input id="i-spouse_title" autocomplete="off"></label><label class="w2">Spouse first<input id="i-spouse_first" autocomplete="off"></label><label class="w2">Spouse last<input id="i-spouse_last" autocomplete="off"></label><label>Spouse status<select id="i-spouse_flag"><option value="">Can contact</option><option>opted out</option><option>do not contact</option><option>deceased</option></select></label><label>Salutation<input id="i-salutation" autocomplete="off"></label><label class="w4">Address line 1<input id="i-address" autocomplete="off"></label><label class="w2">Country<input id="i-country" autocomplete="off"></label><label class="w2">City<input id="i-city" autocomplete="off"></label><label class="w2">State<input id="i-state" autocomplete="off"></label><label class="w2">ZIP<input id="i-zip" inputmode="numeric" autocomplete="off"></label></div>
 </details>
 <p class="small soft">Placeholder examples, not real records. Nothing you type leaves this page.</p>
 </div>
 <div id="out" aria-live="polite"><div class="stat" id="stat"></div><div id="cols"></div><ul class="why" id="why"></ul></div>
 </div>
 <details class="code"><summary>All the checks</summary>
-<div class="two" style="margin:8px 0 16px"><div><h3>In the demo above</h3><ul class="why"><li>Professional titles, middle initials and suffixes moved to their own columns</li><li>Courtesy titles such as Mr., Ms. and Brother removed</li><li>Spouse checked the same way, and left off if they opted out, asked not to be contacted or died</li><li>One envelope name and one greeting for a couple</li><li>First name with one letter: greeting uses the letter and last name</li><li>Two people typed into one name, placeholder names, numbers, broken accents and all capitals</li><li>Companies listed as individuals, and estate records</li><li>Address, city, state and ZIP code problems</li><li>Correctional, detention and rehabilitation facilities excluded</li></ul></div>
+<div class="two" style="margin:8px 0 16px"><div><h3>In the demo above</h3><ul class="why"><li>Professional titles kept: Dr., Prof., MD, PhD, DDS, DMD, DO, DVM, EdD, PharmD, JD, RN, CPA and Esq.</li><li>All other titles removed, such as Mr., Ms., Mrs. and Brother</li><li>Titles, middle initials and suffixes typed into a name moved to their own columns</li><li>Spouse checked the same way, and left off if they opted out, asked not to be contacted or died</li><li>One envelope name and one greeting for a couple</li><li>First name with one letter: greeting uses the letter and last name</li><li>Two people typed into one name, placeholder names, numbers, broken accents and all capitals</li><li>Companies listed as individuals, and estate records</li><li>Address, city, state and ZIP code problems</li><li>Other countries, Puerto Rico, Hawaii, US territories and military addresses excluded</li><li>State codes that do not exist excluded</li><li>The university’s own campus addresses excluded, shown here with a placeholder</li><li>Correctional, detention and rehabilitation facilities excluded</li></ul></div>
 <div><h3>Also part of my work</h3><ul class="why"><li>Duplicate addresses</li><li>Fund names standardized, with none repeated across the 5 choices on a letter</li><li>Deceased, do-not-contact and unsubscribed people excluded (step 2)</li></ul></div></div>
 </details>
-<a class="repo" href="__REPO__/tree/main/projects/record-checks">Python rules and test cases on GitHub</a>
+<a class="repo" href="__REPO__/tree/main/projects/record-checks">Python rules, pandas script and test cases on GitHub</a>
 </div></section>
 
 <section id="lists"><div class="in">
@@ -276,12 +276,19 @@ const fold=()=>document.querySelectorAll('.fold').forEach(d=>{d.open=!small.matc
 fold();small.onchange=fold;
 
 /* record checks: same rules as projects/record-checks/check_record.py */
-const SUF={JR:'Jr.',SR:'Sr.',II:'II',III:'III',IV:'IV'},TIT={DR:'Dr.',PROF:'Prof.',MD:'MD',PHD:'PhD',DDS:'DDS',ESQ:'Esq.'},COURTESY=['MR','MRS','MS','MISS','MX','BROTHER','SISTER'],DOCTORS=['Dr.','MD','PhD','DDS'],HOLDERS=['unknown','n/a','none','null','test','anonymous'],JOINT=/&|\+|\band\b/i,DEAD=/\bestate of\b|\bdeceased\b/i,FAKE=['00000','11111','99999'],START={};
-['CT MA ME NH NJ RI VT PR VI AE','DE NY PA','DC MD NC SC VA WV','AL FL GA MS TN AA','IN KY MI OH','IA MN MT ND SD WI','IL KS MO NE','AR LA OK TX','AZ CO ID NM NV UT WY','AK CA HI OR WA GU AS MP AP'].forEach((l,d)=>l.split(' ').forEach(s=>START[s]=String(d)));
+const SUF={JR:'Jr.',SR:'Sr.',II:'II',III:'III',IV:'IV'},TIT={DR:'Dr.',PROF:'Prof.',MD:'MD',PHD:'PhD',DDS:'DDS',ESQ:'Esq.'},COLTIT={...TIT,DMD:'DMD',DO:'DO',DVM:'DVM',EDD:'EdD',PHARMD:'PharmD',JD:'JD',RN:'RN',CPA:'CPA'},COURTESY=['MR','MRS','MS','MISS','MX','BROTHER','SISTER'],DOCTORS=['Dr.','MD','PhD','DDS','DMD','DO','DVM','EdD','PharmD'],HOLDERS=['unknown','n/a','none','null','test','anonymous'],JOINT=/&|\+|\band\b/i,DEAD=/\bestate of\b|\bdeceased\b/i,FAKE=['00000','11111','99999'],START={},US=['','US','USA','UNITED STATES','UNITED STATES OF AMERICA'],NOTMAILED={AA:'military address',AE:'military address',AP:'military address',HI:'Hawaii',PR:'Puerto Rico',AS:'US territory',GU:'US territory',MP:'US territory',VI:'US territory'};
+['CT MA ME NH NJ RI VT','DE NY PA','DC MD NC SC VA WV','AL FL GA MS TN','IN KY MI OH','IA MN MT ND SD WI','IL KS MO NE','AR LA OK TX','AZ CO ID NM NV UT WY','AK CA OR WA'].forEach((l,d)=>l.split(' ').forEach(s=>START[s]=String(d)));
 const key=w=>w.replaceAll('.','').toUpperCase(),lower1=t=>'Spouse: '+t[0].toLowerCase()+t.slice(1);
 const proper=t=>t.toLowerCase().replace(/(^|[ \-'’])(\p{L})/gu,(m,a,b)=>a+b.toUpperCase()).replace(/(^|[ \-])Mc(\p{L})/gu,(m,a,b)=>a+'Mc'+b.toUpperCase());
-const cleanName=(first,last)=>{
+const cleanName=(title,first,last)=>{
   const out={title:'',first:'',middle:'',last:'',suffix:''},fixes=[],issues=[];
+  for(const w of title.split(/[\s,&\/]+/)){
+    const k=key(w);
+    if(Object.hasOwn(COLTIT,k)){if(!out.title.split(', ').includes(COLTIT[k]))out.title=[out.title,COLTIT[k]].filter(Boolean).join(', ')}
+    else if(k&&k!='AND')fixes.push(`Title ${w} removed`)
+  }
+  if(out.title)fixes.push(`Professional title ${out.title} kept`);
+  const onFile=out.title;
   first=first.normalize('NFC');last=last.normalize('NFC');
   const bare=first.replace(/["“(][^"”)]*["”)]/g,' ');
   if(bare!=first)fixes.push('Nickname taken out of the first name');
@@ -290,8 +297,8 @@ const cleanName=(first,last)=>{
     for(const w of text.replaceAll(',',' ').split(/\s+/).filter(Boolean)){
       const k=key(w);
       if(Object.hasOwn(SUF,k))out.suffix=SUF[k];
-      else if(Object.hasOwn(TIT,k)){if(!out.title.includes(TIT[k]))out.title=[out.title,TIT[k]].filter(Boolean).join(', ')}
-      else if(COURTESY.includes(k)&&c=='first'&&!keep.length)fixes.push('Courtesy title removed');
+      else if(Object.hasOwn(TIT,k)){if(!out.title.split(', ').includes(TIT[k]))out.title=[out.title,TIT[k]].filter(Boolean).join(', ')}
+      else if(COURTESY.includes(k)&&c=='first'&&!keep.length)fixes.push(`Title ${w} removed`);
       else if(c=='first'&&keep.length&&/^\p{L}$/u.test(k))out.middle=k;
       else keep.push(w)
     }
@@ -299,7 +306,7 @@ const cleanName=(first,last)=>{
     if(v.length>2&&v.toLowerCase()!=v.toUpperCase()&&(v==v.toUpperCase()||v==v.toLowerCase())){v=proper(v);fixes.push('Capital letters corrected')}
     out[c]=v
   }
-  const moved=[['title','title'],['middle','middle initial'],['suffix','suffix']].filter(([c])=>out[c]).map(x=>x[1]);
+  const moved=[['title','title'],['middle','middle initial'],['suffix','suffix']].filter(([c])=>out[c]&&!(c=='title'&&out.title==onFile)).map(x=>x[1]);
   if(moved.length)fixes.push('Moved to its own column: '+moved.join(', '));
   if([first,last].some(t=>HOLDERS.includes(t.trim().toLowerCase())))issues.push('Placeholder used as a name');
   else if(/Ã[^A-Za-z\s]|â€|\ufffd/.test(first+last))issues.push('Name has broken characters');
@@ -320,14 +327,14 @@ const lettersFor=(p,s)=>{
   return[same?`${firstPart(p)} and ${firstPart(s)} ${p.last}`:`${fullName(p)} and ${fullName(s)}`,a==b&&a.startsWith('Dr. ')?'Drs. '+p.last:`${a} and ${b}`]
 };
 const check=r=>{
-  let[name,fixes,issues]=cleanName(r.first,r.last),spouse=null;
+  let[name,fixes,issues]=cleanName(r.title,r.first,r.last),spouse=null;
   const text=r.first+' '+r.last,st=r.spouse_first+' '+r.spouse_last;
   if(/\b(inc|llc|corp|corporation|company|foundation|trust|ltd)\b/i.test(text))issues.unshift('Company listed as an individual');
   if(st.trim()){
     const reason=DEAD.test(st)?'deceased':r.spouse_flag;
     if(reason)fixes.push('Spouse left off: '+reason);
     else{
-      const[s,f,i]=cleanName(r.spouse_first,r.spouse_last);spouse=s;
+      const[s,f,i]=cleanName(r.spouse_title,r.spouse_first,r.spouse_last);spouse=s;
       if(s.first==name.first&&s.last==name.last)i.push('Same person as the main record');
       fixes.push(...f.map(lower1));issues.push(...i.map(lower1))
     }
@@ -335,7 +342,7 @@ const check=r=>{
   const[addressee,built]=lettersFor(name,spouse),given=r.salutation.trim();
   const usable=key(given).length>1&&!COURTESY.includes(key(given.split(/\s+/)[0]))&&JOINT.test(given)==!!spouse,salutation=usable?given:built;
   if(salutation!=given&&salutation)fixes.push('Salutation rebuilt');
-  const state=r.state.trim().toUpperCase(),z=r.zip.trim().slice(0,5);
+  const state=r.state.trim().toUpperCase(),z=r.zip.trim().slice(0,5),country=r.country.replaceAll('.','').trim().toUpperCase(),military=/^[adf]po$/i.test(r.city.trim());
   if(!r.address.trim())issues.push('Address line 1 is missing');
   else if(/^\s*(?:(?:apt|apartment|unit|suite|ste)\b\.?|#)\s*[\w-]*\s*$/i.test(r.address))issues.push('Address line 1 has only a unit number');
   if(!/^\p{L}[\p{L} .'\-]+$/u.test(r.city.trim()))issues.push('City name is missing or not valid');
@@ -345,18 +352,25 @@ const check=r=>{
   let status=issues.length?'Hold for correction':'Ready to mail';
   if(DEAD.test(text))[issues,status]=[['Name shows the person is deceased'],'Exclude'];
   else if(/\b(correctional|detention|penitentiary|prison|jail|rehab|rehabilitation)\b/i.test(r.address))[issues,status]=[['Institutional address'],'Exclude'];
+  else if(/\b(example university|campus box)\b/i.test(r.address))[issues,status]=[["The organization's own address"],'Exclude'];
+  else if(!US.includes(country))[issues,status]=[['Address is outside the United States'],'Exclude'];
+  else if(military||Object.hasOwn(NOTMAILED,state))[issues,status]=[['Outside the mailing area: '+(military?'military address':NOTMAILED[state])],'Exclude'];
+  else if(/^[A-Z]{2}$/.test(state)&&!Object.hasOwn(START,state))[issues,status]=[['State is not valid'],'Exclude'];
   return{name,spouse,addressee,salutation,fixes,issues,status}
 };
 window.checkRecord=check;
 
-const F=['first','last','spouse_first','spouse_last','spouse_flag','address','city','state','zip','salutation'],HOME=['100 Example Street','Miami','FL','33146'],EX=[
-['Couple',['Mr. Jordan A.','SAMPLE Jr.','Dr. Alex','Rivera','',...HOME,'J']],
-['Spouse opted out',['Jordan','Sample','Mrs. Alex','Sample','opted out',...HOME,'Jordan and Alex']],
-['Initial only',['J','Sample','','','',...HOME,'J']],
-['Bad address',['Jordan','Sample','','','','Apt 4B','M1ami??','FL','00000','Jordan']],
-['Two people in one name',['Jordan & Alex','Sample','','','',...HOME,'Jordan']],
-['Company',['Sample','Company Inc.','','','','100 Example Street','Miami','FL','90210','M']],
-['Excluded',['Jordan','Sample','','','','Example Correctional Center',...HOME.slice(1),'Jordan']]];
+const F=['title','first','last','spouse_title','spouse_first','spouse_last','spouse_flag','address','city','state','zip','country','salutation'],HOME=['100 Example Street','Miami','FL','33146','US'],NONE=['','','',''],EX=[
+['Titles',['Dr.','Jordan A.','SAMPLE Jr.','Mr.','Alex','Rivera','',...HOME,'J']],
+['Spouse opted out',['Ms.','Jordan','Sample','Mrs.','Alex','Sample','opted out',...HOME,'Jordan and Alex']],
+['Initial only',['Mr.','J','Sample',...NONE,...HOME,'J']],
+['Bad address',['','Jordan','Sample',...NONE,'Apt 4B','M1ami??','FL','00000','US','Jordan']],
+['Two people in one name',['','Jordan & Alex','Sample',...NONE,...HOME,'Jordan']],
+['Company',['','Sample','Company Inc.',...NONE,'100 Example Street','Miami','FL','90210','US','M']],
+['Puerto Rico',['','Jordan','Sample',...NONE,'100 Example Street','San Juan','PR','00901','US','Jordan']],
+['Another country',['','Jordan','Sample',...NONE,'100 Example Street','Toronto','ON','M5H 2N2','Canada','Jordan']],
+['Campus address',['Prof.','Jordan','Sample',...NONE,'Example University, 5 Campus Drive',...HOME.slice(1),'Jordan']],
+['Institution',['','Jordan','Sample',...NONE,'Example Correctional Center',...HOME.slice(1),'Jordan']]];
 let rec,res,listed,funds=[],given=1,first=1;
 
 const show=()=>{
@@ -369,10 +383,10 @@ const show=()=>{
   $('cols').innerHTML=cols(o)+(sp?cols(sp,'Spouse'):'')+`<dl class="env"><dt>Envelope</dt><dd>${esc(res.addressee)}</dd><dt>Greeting</dt><dd>Dear ${esc(res.salutation)},</dd></dl>`;
   $('why').innerHTML=issues.map(x=>`<li class="no">${esc(x)}</li>`).join('')+notes.slice(issues.length).map(x=>`<li>${esc(x)}</li>`).join('');
   /* first screen: before and after */
-  const bad=(...w)=>issues.some(i=>w.some(x=>i.startsWith(x))),place=[rec.address,rec.city,rec.state+' '+rec.zip].join(', '),was=(rec.spouse_first+' '+rec.spouse_last).trim();
-  $('rows').innerHTML=[['Title','',o.title],['First name',rec.first,o.first,bad('First','Two','Placeholder','Name')],['Middle','',o.middle],['Last name',rec.last,o.last,bad('Company','Last')],['Suffix','',o.suffix],['Spouse',was,sp?fullName(sp):was?'Left off':'',bad('Spouse')],['Address',place,place,bad('Address','Institutional','City','State','ZIP')],['Salutation',rec.salutation,res.salutation]]
+  const bad=(...w)=>issues.some(i=>w.some(x=>i.startsWith(x))),place=[rec.address,rec.city,rec.state+' '+rec.zip,US.includes(rec.country.replaceAll('.','').trim().toUpperCase())?'':rec.country].filter(Boolean).join(', '),was=(rec.spouse_title+' '+rec.spouse_first+' '+rec.spouse_last).trim();
+  $('rows').innerHTML=[['Title',rec.title,o.title||(rec.title?'Removed':'')],['First name',rec.first,o.first,bad('First','Two','Placeholder','Name')],['Middle','',o.middle],['Last name',rec.last,o.last,bad('Company','Last')],['Suffix','',o.suffix],['Spouse',was,sp?fullName(sp):was?'Left off':'',bad('Spouse')],['Address',place,place,bad('Address','Institutional','City','State','ZIP','Outside','The org')],['Salutation',rec.salutation,res.salutation]]
   .map(([l,a,b,no])=>`<tr><th scope="row">${l}</th><td class="${a&&a!=b?'was':''}">${esc(a)}</td><td class="${no?'no':a!=b?'mv':''}">${esc(b)}${no?'<span class="vh"> (needs attention)</span>':''}</td></tr>`).join('');
-  $('foot').className='foot'+(ready?'':' h');$('foot').innerHTML=`<b>${s}</b>${esc(notes.join('. '))}.`;
+  $('foot').className='foot'+(ready?'':' h');$('foot').innerHTML=`<b>${s}</b>${esc(notes.map(n=>n.endsWith('.')?n:n+'.').join(' '))}`;
   proof()
 };
 /* both sets of example buttons drive the same record; only the one in use is announced */

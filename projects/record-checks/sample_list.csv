@@ -1,0 +1,14 @@
+id,title,first,last,spouse_title,spouse_first,spouse_last,spouse_flag,address,city,state,zip,country,salutation
+1,Dr.,Jordan A.,SAMPLE Jr.,Mr.,Alex,Rivera,,100 Example Street,Miami,FL,33146,US,J
+2,Ms.,Casey,Sample,Mrs.,Robin,Sample,,101 Example Street,Miami,FL,33146,US,
+3,Mr.,Taylor,Sample,Ms.,Morgan,Sample,opted out,102 Example Street,Boston,MA,02118,US,Taylor and Morgan
+4,,J,Null,,,,,103 Example Street,Miami,FL,33146,,J
+5,Brother,Jamie,Sample,,,,,104 Example Street,Miami,FL,33146,US,Jamie
+6,,Riley,Sample,,,,,105 Example St.,Miami,FL,33146,US,Riley
+7,,Quinn,Placeholder,,,,,105 example st,Miami,FL,33146-0001,US,Quinn
+8,,Jordan & Alex,Sample,,,,,106 Example Street,Miami,FL,33146,US,Jordan
+9,,Avery,Sample,,,,,Apt 4B,Miami,FL,33146,US,Avery
+10,,Drew,Sample,,,,,107 Example Street,San Juan,PR,00901,US,Drew
+11,,Reese,Sample,,,,,108 Example Street,Toronto,ON,M5H 2N2,Canada,Reese
+12,Prof.,Skyler,Sample,,,,,"Example University, 5 Campus Drive",Miami,FL,33146,US,Skyler
+13,,Parker,Sample,,,,,Unit 1 Box 2,APO,AE,09001,US,Parker
