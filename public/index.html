@@ -12,6 +12,9 @@
 <meta property="og:title" content="Alfredo J Dominguez, marketing and fundraising data analyst">
 <meta property="og:description" content="I build and check campaign lists of 200,000+ constituents. SQL, Python, Excel and Tableau.">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://alfredojdominguez.com/">
+<meta property="og:url" content="https://alfredojdominguez.com/">
+<meta property="og:image" content="https://alfredojdominguez.com/preview.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Alfredo J Dominguez. I build and check campaign lists of 200,000+ constituents.">
@@ -21,6 +24,7 @@
 "@type": "Person",
 "name": "Alfredo J Dominguez",
 "jobTitle": "Data Analyst",
+"url": "https://alfredojdominguez.com/",
 "email": "mailto:alfredo012017@yahoo.com",
 "sameAs": ["https://linkedin.com/in/alfredodominguez1"],
 "alumniOf": {"@type": "CollegeOrUniversity", "name": "University of Sancti Spiritus"},
@@ -84,7 +88,7 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--blue)}
 /* letter proof: paper stays white in both themes */
 .letter{color-scheme:light;background:#fff;color:#131a26;border:1px solid var(--edge);padding:26px 30px;display:grid;gap:14px;font-size:16px;line-height:1.5}
 .letter .asks{display:flex;flex-wrap:wrap;gap:8px 20px;font-weight:800;font-size:19px;padding:0;margin:0;list-style:none}.letter .asks li{display:flex;gap:8px;align-items:center}.letter .asks li::before{content:"";width:15px;height:15px;border:1.5px solid #131a26}
-.letter .halt{font-size:21px;font-weight:800;color:#b3261e}
+.letter .funds{display:grid;gap:4px;font-size:15.5px;font-weight:600;margin-top:-8px}.letter .halt{font-size:21px;font-weight:800;color:#b3261e}
 
 /* folds */
 details{border-top:1px solid var(--line)}summary{cursor:pointer;font-weight:600;min-height:48px;display:flex;align-items:center;gap:12px;list-style:none}summary::-webkit-details-marker{display:none}
@@ -154,7 +158,7 @@ nav{gap:16px;padding-block:6px;font-size:15px}nav .wide{display:none}
 </div>
 <details class="code"><summary>All the checks</summary>
 <div class="two" style="margin:8px 0 16px"><div><h3>In the demo above</h3><ul class="why"><li>Suffixes, titles and middle initials moved to their own columns</li><li>Companies listed as individuals</li><li>Address lines with only a unit number</li><li>Missing or invalid ZIP codes, states and city names</li><li>One-character salutations</li><li>Correctional, detention and rehabilitation facilities excluded</li></ul></div>
-<div><h3>Also part of my work</h3><ul class="why"><li>Duplicate addresses</li><li>Wrong or one-character addressees</li><li>Gift designations offered to one person must all be different, so a gift is not credited to the wrong cause</li><li>Deceased, do-not-contact and unsubscribed people excluded</li></ul></div></div>
+<div><h3>Also part of my work</h3><ul class="why"><li>Duplicate addresses</li><li>Wrong or one-character addressees</li><li>The same checks on the spouse’s record, when there was one</li><li>Fund names standardized, with none repeated across the 5 choices on a letter</li><li>Deceased, do-not-contact and unsubscribed people excluded</li></ul></div></div>
 </details>
 <a class="repo" href="https://github.com/alfredodr/data-analyst-portfolio/tree/main/projects/record-checks">Python rules and test cases on GitHub</a>
 </div></section>
@@ -162,12 +166,12 @@ nav{gap:16px;padding-block:6px;font-size:15px}nav .wide{display:none}
 <section id="lists"><div class="in">
 <p class="step">Step 2 of 3: choose the list</p>
 <h2>One person, one list</h2>
-<p class="lead">Someone can be a graduate, a parent and a donor. They still get one request, and none if they opted out.</p>
+<p class="lead">Someone can be a graduate, a parent and a donor. A priority order gives them one request, and none if they opted out.</p>
 <div class="two">
 <div><fieldset id="roles"><legend>This person is</legend></fieldset><fieldset id="flags"><legend>Their record says</legend></fieldset></div>
-<div><div class="seg" role="group" aria-label="Campaign priority"><button type="button" id="o1" aria-pressed="true">Donors first</button><button type="button" id="o2" aria-pressed="false">Alumni first</button></div>
+<div><div class="seg" role="group" aria-label="Campaign priority"><button type="button" id="o2" aria-pressed="true">Alumni first</button><button type="button" id="o1" aria-pressed="false">Donors first</button></div>
 <div class="res" id="res" aria-live="polite"></div>
-<p class="small soft">A working example of the rules. Each real campaign set its own order, amounts and opt-out codes.</p></div>
+<p class="small soft">A working example of the rules. Each real campaign set its own order, funds and opt-out codes.</p></div>
 </div>
 <details class="code"><summary>See the SQL behind the list rules</summary><p>Written for this site and tested case by case, including a check that fails if one person lands on two lists.</p><pre tabindex="0" role="region" aria-label="SQL for the list rules"><code>-- Put each constituent on one campaign list at most.
 -- If two roles share a priority, the role name decides, so every run gives the same answer.
@@ -195,7 +199,10 @@ ranked AS (                 -- a person can be an alumnus, a parent and a donor 
 )
 SELECT k.id,
        k.role AS list_name,
-       COALESCE(c.preferred_school, c.last_gift_school, c.school_attended, &#x27;University-wide&#x27;) AS designation
+       CASE WHEN k.role = &#x27;Alumni&#x27;     -- alumni: their own school first. Others: where they gave first
+            THEN COALESCE(c.preferred_school, c.school_attended, c.last_gift_school, &#x27;University-wide&#x27;)
+            ELSE COALESCE(c.preferred_school, c.last_gift_school, c.school_attended, &#x27;University-wide&#x27;)
+       END AS first_designation
 FROM ranked k
 JOIN constituents c ON c.id = k.id
 WHERE k.choice = 1
@@ -206,14 +213,15 @@ ORDER BY k.id;
 
 <section id="ask-section" class="panel"><div class="in">
 <p class="step">Step 3 of 3: set the ask and read the proof</p>
-<h2>The right ask for each person</h2>
-<p class="lead">I built custom ask ladders, so the amounts suggested in a letter or email fit a person’s giving history. Then I reviewed live proofs before release.</p>
+<h2>The right ask and the right funds</h2>
+<p class="lead">The amounts fit a person’s giving history. The funds fit their school or past gifts, up to 5 per letter, with no repeats. Then I reviewed live proofs before release.</p>
 <div class="two">
 <div><div class="seg" role="group" aria-label="Giving history"><button type="button" id="g1" aria-pressed="true">Has given before</button><button type="button" id="g2" aria-pressed="false">Never given</button></div>
 <div><label for="amt" id="amtl" style="font-weight:600"></label><input type="range" id="amt" min="25" max="1000" step="25" value="100"></div>
 <p class="small soft" id="asks"></p></div>
-<div><div class="letter" id="letter" aria-live="polite"></div><p class="small soft">Placeholder proof, not a real appeal. It uses your choices from steps 1 and 2.</p></div>
+<div><div class="letter" id="letter" aria-live="polite"></div><p class="small soft">Placeholder proof and fund names, not a real appeal. It uses your choices from steps 1 and 2.</p></div>
 </div>
+<a class="repo" href="https://github.com/alfredodr/data-analyst-portfolio/tree/main/projects/fund-choices">Python fund rules and tests on GitHub</a>
 </div></section>
 
 <section id="questions"><div class="in">
@@ -281,9 +289,11 @@ ORDER BY donors DESC, channel;
 <div class="job"><b>Apr 2024 to Sep 2026</b><div><h3>Data Analyst</h3><p class="soft">University of Miami</p>
 <ul><li>Pulled, segmented and validated lists in SQL for about 10 campaigns a year, the largest with 200,000+ constituents</li>
 <li>Wrote reusable SQL that removed deceased, do-not-contact, unsubscribed and opted-out people from every campaign list</li>
-<li>Built custom ask ladders from giving history, and assigned gift designations (such as a school) by each person’s preference or background</li>
-<li>Cleaned names, addresses, salutations and addressees with Python (pandas) and Excel</li>
-<li>Built Tableau dashboards of campaign performance, donor count, dollars raised and causes, year over year</li>
+<li>Applied a priority order (alumni, donors, parents, staff) so a person in several groups landed on one list</li>
+<li>Chose up to 5 funds per letter from each person’s school or giving history, standardized the fund names and made sure none repeated</li>
+<li>Built custom ask ladders from giving history, and assigned appeal codes that tie each gift to its campaign</li>
+<li>Cleaned names, addresses, salutations and addressees for individuals and their spouses with Python (pandas) and Excel</li>
+<li>Built Tableau reports for my supervisor on donor count, dollars raised and causes, year over year</li>
 <li>Checked teammates’ SQL pulls, reviewed live proofs of letters and emails, and trained one person on a three-person team</li></ul>
 <p class="t">Campaigns: Fall Appeal, Calendar Year End, Fiscal Year End, Giving Day, Giving Tuesday, Homecoming, UM License Plate.</p></div></div>
 <div class="job"><b>Apr 2022 to Mar 2024</b><div><h3>Associate Director, Digital Ad Marketing</h3><p class="soft">University of Miami</p>
@@ -343,7 +353,7 @@ const F=['first','last','address','city','state','zip','salutation'],EX=[
 ['Bad address',['Jordan','Sample','Apt 4B','M1ami??','FL','00000','Jordan']],
 ['Company',['Sample','Company Inc.','100 Example Street','Miami','FL','90210','M']],
 ['Excluded',['Jordan','Sample','Example Correctional Center','Miami','FL','33146','Jordan']]];
-let rec,clean,status,listed,given=1,first=0;
+let rec,clean,status,listed,funds=[],given=1,first=1;
 
 const show=()=>{
   rec=Object.fromEntries(F.map(f=>[f,$('i-'+f).value]));
@@ -372,13 +382,17 @@ F.forEach(f=>$('i-'+f).oninput=()=>{$('foot').ariaLive='off';$('out').ariaLive='
 const ROLE=['Donors','Alumni','Parents','Faculty and staff','Potential donors'],LAB=['Donor','Graduate','Parent','Faculty or staff','Potential donor'],FLAG=['Deceased','Do not contact','Opted out of this campaign','Unsubscribed from email'];
 $('roles').insertAdjacentHTML('beforeend',LAB.map((x,i)=>`<label class="pick"><input type="checkbox" id="r${i}" ${i<3?'checked':''}>${x}</label>`).join(''));
 $('flags').insertAdjacentHTML('beforeend',FLAG.map((x,i)=>`<label class="pick"><input type="checkbox" id="f${i}">${x}</label>`).join(''));
+const SCHOOL='School of Music Scholarship Fund',PAST='Library Fund';
 const place=()=>{
   const f=i=>$('f'+i).checked,hit=(first?[1,0,2,3,4]:[0,1,2,3,4]).filter(i=>$('r'+i).checked);let t,d;listed=0;
   if(f(0))[t,d]=['Not contacted','Deceased people are removed from every list.'];
   else if(f(1))[t,d]=['Not contacted','A do-not-contact request applies to every campaign.'];
   else if(f(2))[t,d]=['Not contacted for this campaign','The opt-out code matches this campaign. They can still be asked in others.'];
   else if(!hit.length)[t,d]=['Not on a list','No role here matches the campaign criteria.'];
-  else{listed=1;t=ROLE[hit[0]]+' list';d=(hit.length>1?'Also matches '+hit.slice(1).map(i=>ROLE[i].toLowerCase()).join(' and ')+', but gets one request. ':'')+'Designation: a stated preference or past gift first, then '+(hit.includes(1)?'the school they attended.':'university-wide.')+(f(3)?' Mail only, because they unsubscribed from email.':'')}
+  else{
+    listed=1;const own=hit.includes(1)&&SCHOOL,past=hit.includes(0)&&PAST;
+    funds=[...(hit[0]==1?[own,past]:[past,own]),'General Scholarship Fund'].filter(Boolean);
+    t=ROLE[hit[0]]+' list';d=(hit.length>1?'Also matches '+hit.slice(1).map(i=>ROLE[i].toLowerCase()).join(' and ')+', but gets one request. ':'')+'First fund on the letter: '+(funds[0]==SCHOOL?'their own school.':funds[0]==PAST?'one they gave to before.':'a general fund.')+(f(3)?' Mail only, because they unsubscribed from email.':'')}
   $('res').className='res'+(listed?'':' no');$('res').innerHTML=`<b>${t}</b><span>${d}</span>`;press('o1','o2',!first);proof()
 };
 $('roles').onchange=()=>{given=+$('r0').checked;place();ladder()};$('flags').onchange=place;$('o1').onclick=()=>{first=0;place()};$('o2').onclick=()=>{first=1;place()};
@@ -397,7 +411,7 @@ const proof=()=>{
   const stop=status!='Ready to mail'?`Step 1 marked this record “${status}”.`:!listed?'Step 2 left this person off the campaign.':'';
   if(stop){$('letter').innerHTML=`<p class="halt">No letter printed</p><p>${stop}</p>`;return}
   const t=clean.title.split(', '),name=[t.includes('Dr.')&&'Dr.',clean.first,clean.middle&&clean.middle+'.',clean.last,clean.suffix].filter(Boolean).join(' '),after=t.filter(x=>x&&x!='Dr.');
-  $('letter').innerHTML=`<p>${esc([name,...after].join(', '))}<br>${esc(rec.address.trim())}<br>${esc(rec.city.trim())}, ${esc(rec.state.trim().toUpperCase())} ${esc(rec.zip.trim())}</p><p>Dear ${esc(rec.salutation.trim())},</p><p>${given?`Thank you for your last gift of ${money(+$('amt').value)}. Would you consider another gift this year?`:'Would you consider your first gift this year?'}</p><ul class="asks">${amounts().map(v=>`<li>${money(v)}</li>`).join('')}<li>Other</li></ul><p>Designation: ${$('r1').checked?'the school you attended':'where it is needed most'}</p>`
+  $('letter').innerHTML=`<p>${esc([name,...after].join(', '))}<br>${esc(rec.address.trim())}<br>${esc(rec.city.trim())}, ${esc(rec.state.trim().toUpperCase())} ${esc(rec.zip.trim())}</p><p>Dear ${esc(rec.salutation.trim())},</p><p>${given?`Thank you for your last gift of ${money(+$('amt').value)}. Would you consider another gift this year?`:'Would you consider your first gift this year?'}</p><ul class="asks">${amounts().map(v=>`<li>${money(v)}</li>`).join('')}<li>Other</li></ul><p>Choose a fund:</p><ul class="asks funds">${funds.map(x=>`<li>${x}</li>`).join('')}</ul>`
 };
 const history=v=>{given=v;$('r0').checked=!!v;place();ladder()};
 $('amt').oninput=ladder;$('g1').onclick=()=>history(1);$('g2').onclick=()=>history(0);

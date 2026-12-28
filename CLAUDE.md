@@ -19,7 +19,7 @@ Static portfolio site, one-page resume, and four small SQL and Python projects.
 | `site.json` | Live address and repo address, used by the page and the resume |
 | `public/` | The only folder that is deployed |
 | `resume/build.js` | Resume source |
-| `projects/` | Record checks, constituent lists, touchpoints, Giving Day |
+| `projects/` | Record checks, constituent lists, fund choices, touchpoints, Giving Day |
 | `tests/site.test.js` | Page rules match the Python rules, and the page has no private data |
 
 ## Rules

@@ -2,7 +2,7 @@
 
 Marketing and fundraising data analyst. I build and check campaign lists of 200,000+ constituents with SQL, Python, Excel and Tableau.
 
-[LinkedIn](https://linkedin.com/in/alfredodominguez1) · [Resume (PDF)](public/Alfredo_Dominguez_Resume.pdf)
+[Live site](https://alfredojdominguez.com) · [LinkedIn](https://linkedin.com/in/alfredodominguez1) · [Resume (PDF)](public/Alfredo_Dominguez_Resume.pdf)
 
 ## Projects
 
@@ -10,6 +10,7 @@ Marketing and fundraising data analyst. I build and check campaign lists of 200,
 |---|---|---|
 | [Record checks](projects/record-checks) | Is this record ready to mail, and if not, why? | Python rules for names, addresses, ZIP codes and salutations, with test cases |
 | [Constituent lists](projects/constituent-lists) | How do you give each person one place when campaign lists overlap? | SQL with CTEs, `ROW_NUMBER` and exclusion rules, with one test per situation |
+| [Fund choices](projects/fund-choices) | Which funds should one letter offer? | Python that standardizes fund names, orders them by school or giving history, and never repeats one |
 | [Touchpoints](projects/touchpoints) | How many times is a donor contacted before a first gift, and which channel comes last? | SQL window functions, a stated rule for ties, and donors with no earlier contact kept in |
 | [Giving Day growth](projects/giving-day) | How much did the University of Miami's Giving Day grow, and which baseline is right? | Conflicting published figures, each with its source link, and a recommendation |
 

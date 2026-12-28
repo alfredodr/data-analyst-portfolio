@@ -16,14 +16,14 @@ const link = (t, url) => new ExternalHyperlink({ link: url, children: [text(t, {
 const line = (children, o = {}) => new Paragraph({ children, ...o });
 
 const heading = t => line([text(t, { bold: true, size: 21, color: NAVY, characterSpacing: 20 })], {
-  spacing: { before: 180, after: 80 }, keepNext: true,
+  spacing: { before: 140, after: 60 }, keepNext: true,
   border: { bottom: { style: BorderStyle.SINGLE, size: 6, color: NAVY, space: 2 } },
 });
 const job = (title, employer, dates) => line(
   [text(title, { bold: true, size: 21 }), text(', ' + employer), text('\t' + dates, { color: GREY })],
-  { spacing: { before: 120, after: 40 }, keepNext: true, tabStops: [{ type: TabStopType.RIGHT, position: WIDTH }] });
-const bullet = t => line([text(t)], { numbering: { reference: 'b', level: 0 }, spacing: { after: 36, line: 257 } });
-const skill = (name, list) => line([text(name + ': ', { bold: true }), text(list)], { spacing: { after: 36, line: 257 } });
+  { spacing: { before: 90, after: 30 }, keepNext: true, tabStops: [{ type: TabStopType.RIGHT, position: WIDTH }] });
+const bullet = t => line([text(t)], { numbering: { reference: 'b', level: 0 }, spacing: { after: 24, line: 247 } });
+const skill = (name, list) => line([text(name + ': ', { bold: true }), text(list)], { spacing: { after: 24, line: 247 } });
 
 const contact = [link('alfredo012017@yahoo.com', 'mailto:alfredo012017@yahoo.com')];
 if (phone) contact.push(text('  |  ' + phone));
@@ -36,7 +36,7 @@ const children = [
   line(contact),
 
   heading('SUMMARY'),
-  line([text('Marketing and fundraising data analyst with over four years at the University of Miami. Builds, cleans and validates campaign lists of 200,000+ constituents in SQL and Python, and creates custom ask ladders. Experienced in both digital ad tracking and donor data. Speaks English and Spanish. Open to fully remote work.')], { spacing: { line: 257 } }),
+  line([text('Marketing and fundraising data analyst with over four years at the University of Miami. Builds, cleans and validates campaign lists of 200,000+ constituents in SQL and Python, and creates custom ask ladders. Experienced in both digital ad tracking and donor data. Speaks English and Spanish. Open to fully remote work.')], { spacing: { line: 247 } }),
 
   heading('SKILLS'),
   skill('Data', 'SQL (SQL Server, joins, CTEs), Python (pandas), Excel, Tableau, data validation, segmentation'),
@@ -50,10 +50,12 @@ const children = [
   job('Data Analyst', 'University of Miami', 'Apr 2024 to Sep 2026'),
   bullet('Pulled, segmented and validated lists in SQL for about 10 campaigns a year, the largest with 200,000+ constituents: alumni, parents, faculty, staff, donors and potential donors.'),
   bullet('Wrote reusable SQL that removed deceased, do-not-contact, unsubscribed and opted-out people from every campaign list.'),
-  bullet('Built custom ask ladders from giving history, and assigned gift designations (such as a school) by each person’s preference or background.'),
-  bullet('Cleaned names, addresses, salutations and addressees with Python (pandas) and Excel, and flagged invalid ZIP codes, duplicate addresses and companies listed as individuals.'),
+  bullet('Applied a priority order (alumni, donors, parents, staff) so a person in several groups landed on one list.'),
+  bullet('Chose up to 5 funds per letter from each person’s school or giving history, standardized the fund names and made sure none repeated.'),
+  bullet('Built custom ask ladders from giving history, and assigned appeal codes that tie each gift to its campaign.'),
+  bullet('Cleaned names, addresses, salutations and addressees for individuals and their spouses with Python (pandas) and Excel, and flagged invalid ZIP codes, duplicate addresses and companies listed as people.'),
   bullet('Delivered up to 5 segments per campaign in 5 days or less, for Giving Day, Giving Tuesday, Homecoming, Fall Appeal, Calendar Year End and Fiscal Year End.'),
-  bullet('Built Tableau dashboards of campaign performance, donor count, dollars raised and causes, year over year.'),
+  bullet('Built Tableau reports for my supervisor on donor count, dollars raised and causes, year over year.'),
   bullet('Checked teammates’ SQL pulls, reviewed live proofs of letters and emails before release, and trained one person on a three-person team.'),
 
   job('Associate Director, Digital Ad Marketing', 'University of Miami', 'Apr 2022 to Mar 2024'),
