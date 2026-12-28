@@ -1,0 +1,14 @@
+edition,event_date,metric,value,is_minimum,version,published,source
+1,2019-04-08,dollars,1578160,0,1,2019-06,https://news.miami.edu/philanthropy/_assets/pdf/dcomm-0619-02-impact-newsletter-2019-v8.pdf
+1,2019-04-08,donors,2415,0,1,2019-06,https://news.miami.edu/philanthropy/_assets/pdf/dcomm-0619-02-impact-newsletter-2019-v8.pdf
+2,2020-10-01,dollars,1517372,0,1,2021,https://presidents-report.miami.edu/2021/philanthropy/index.html
+2,2020-10-01,donors,2432,0,1,2021,https://presidents-report.miami.edu/2021/philanthropy/index.html
+3,2021-10-07,dollars,950000,1,1,2021-11,https://news.miami.edu/alumni/stories/2021/11/canes-come-together-to-support-the-u-on-giving-day.html
+3,2021-10-07,donors,2070,1,1,2021-11,https://news.miami.edu/alumni/stories/2021/11/canes-come-together-to-support-the-u-on-giving-day.html
+3,2021-10-07,dollars,1229705,0,2,2022-09,https://news.miami.edu/alumni/stories/2022/09/onedayoneu-harnesses-the-collective-power-of-giving.html
+3,2021-10-07,gifts,2747,0,1,2022-09,https://news.miami.edu/alumni/stories/2022/09/onedayoneu-harnesses-the-collective-power-of-giving.html
+4,2022-10-12,dollars,3200000,1,1,2022,https://www.magazine.miami.edu/_assets/pdf/miami-magazine-winter-2022.pdf
+4,2022-10-12,donors,3200,1,1,2022,https://www.magazine.miami.edu/_assets/pdf/miami-magazine-winter-2022.pdf
+4,2022-10-12,gifts,4100,1,1,2022,https://www.magazine.miami.edu/_assets/pdf/miami-magazine-winter-2022.pdf
+7,2026-03-31,dollars,5300000,1,1,2026,https://www.alumni.miami.edu/connect/giving-day/index.html
+7,2026-03-31,donors,4100,1,1,2026,https://www.alumni.miami.edu/connect/giving-day/index.html

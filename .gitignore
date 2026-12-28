@@ -1,0 +1,10 @@
+node_modules/
+__pycache__/
+.DS_Store
+.env
+.env.*
+.vercel
+private/
+CLAUDE.local.md
+PROMPT.md
+data/
