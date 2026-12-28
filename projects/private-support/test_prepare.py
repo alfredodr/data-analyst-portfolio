@@ -12,11 +12,11 @@ day = giving_day(data).set_index("Event")
 
 tests = {
     "39 universities, 14 years, no gaps": data.groupby("University")["Start year"].nunique().eq(14).sum() == 39 and len(data) == 546,
-    "average of each period": miami("Average per year, 2019-24") == ("$263M", "2010-15: $188M"),
+    "average of each period": miami("Average per year, early 2020s") == ("$263M", "Early 2010s: $188M"),
     "growth against the median": miami("Growth between those periods") == ("40%", "Median of all 39: 42%"),
     "latest year": miami("Latest year, 2023-24") == ("$322M", "+13% from the year before"),
-    "rank now and before": miami("Rank of 39 universities") == ("23rd", "2010-15: 20th"),
-    "per student rank and average": (miami("Rank of 39 universities", "Per student")[0], miami("Average per year, 2019-24", "Per student")[0]) == ("27th", "$14.3K"),
+    "rank now and before": miami("Rank of 39 universities") == ("23rd", "Early 2010s: 20th"),
+    "per student rank and average": (miami("Rank of 39 universities", "Per student")[0], miami("Average per year, early 2020s", "Per student")[0]) == ("27th", "$14.3K"),
     "five of 13 changes were a third or more": (m["Change size"] == "A third or more").sum() == 5 and m["Change"].notna().sum() == 13,
     "Giving Day share": list(day["Share label"]) == ["0.5%", "0.7%", "0.5%", "1.1%+", ""],
     "saved files are up to date": all(

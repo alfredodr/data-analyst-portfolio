@@ -1,6 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T3G4G294"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  // No analytics or ad cookies for visitors in Europe
+  gtag('consent', 'default', {analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
+    region: ['AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'IS', 'LI', 'NO', 'GB', 'CH']});
+  gtag('js', new Date());
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Alfredo J Dominguez | Marketing and Fundraising Data Analyst</title>
@@ -140,7 +149,6 @@ nav{gap:16px;padding-block:6px;font-size:15px}nav .wide{display:none}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 @media(forced-colors:active){.bars i{background:CanvasText}.seg button[aria-pressed=true]{outline:3px solid Highlight}}
 </style>
-<script>/* __POSTHOG__ */addEventListener('load',()=>{if(location.hostname=='localhost'||location.hostname=='127.0.0.1')return;setTimeout(()=>{const s=document.createElement('script');s.src='__POSTHOG_HOST__'.replace('.i.','-assets.i.')+'/static/array.js';s.onload=()=>posthog.init('__POSTHOG__',{api_host:'__POSTHOG_HOST__',persistence:'memory',person_profiles:'identified_only',disable_session_recording:true,disable_surveys:true,respect_dnt:true});document.head.append(s)},1200)})</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -151,7 +159,7 @@ nav{gap:16px;padding-block:6px;font-size:15px}nav .wide{display:none}
 <div class="say">
 <h1>I build and check campaign lists of 200,000+ constituents.</h1>
 <p>Marketing and fundraising data analyst. Over four years at the University of Miami, from ad tracking to the final proof. SQL, Python, Excel and Tableau.</p>
-<div class="go"><a href="#checks">See my work</a><a href="/Alfredo_Dominguez_Resume.pdf">Resume (PDF)</a><a href="#contact">Contact me</a></div>
+<div class="go"><a href="#checks">See my work</a><a href="/Alfredo_Dominguez_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a><a href="#contact">Contact me</a></div>
 <p class="open">Open to fully remote, contract and <span class="nb">part-time</span> work.</p>
 </div>
 <div class="rec" id="rec" role="group" aria-label="Record checker, before and after">
@@ -161,7 +169,7 @@ nav{gap:16px;padding-block:6px;font-size:15px}nav .wide{display:none}
 </div>
 </div>
 
-<div class="band"><dl class="in"><div><dt>constituents on the largest lists</dt><dd><a href="#experience">200,000+</a></dd></div><div><dt>campaigns a year, with up to 5 segments each</dt><dd>About 10</dd></div><div><dt>to a clean list ready for review, down from 5 to 6 days</dt><dd>1 day</dd></div><div><dt>at the University of Miami, in ad tracking and fundraising data</dt><dd>4+ years</dd></div></dl></div>
+<div class="band"><dl class="in"><div><dt>constituents on the largest lists</dt><dd><a href="#experience">200,000+</a></dd></div><div><dt>campaigns a year, with up to 5 segments each</dt><dd>About 10</dd></div><div><dt>to a clean list ready for review, instead of 5 or 6 days</dt><dd>1 day</dd></div><div><dt>at the University of Miami, in ad tracking and fundraising data</dt><dd>4+ years</dd></div></dl></div>
 
 <section id="checks" class="panel"><div class="in">
 <p class="step">Step 1 of 3: check the record</p>
@@ -179,9 +187,9 @@ nav{gap:16px;padding-block:6px;font-size:15px}nav .wide{display:none}
 </div>
 <details class="code"><summary>All the checks</summary>
 <div class="two" style="margin:8px 0 16px"><div><h3>In the demo above</h3><ul class="why"><li>Professional titles kept: Dr., Prof., MD, PhD, DDS, DMD, DO, DVM, EdD, PharmD, JD, RN, CPA and Esq.</li><li>All other titles removed, such as Mr., Ms., Mrs. and Brother</li><li>Titles, middle initials and suffixes typed into a name moved to their own columns</li><li>Spouse checked the same way, and left off if they opted out, asked not to be contacted or died</li><li>One envelope name and one greeting for a couple</li><li>First name with one letter: greeting uses the letter and last name</li><li>Two people typed into one name, placeholder names, numbers, broken accents and all capitals</li><li>Companies listed as individuals, and estate records</li><li>Address, city, state and ZIP code problems</li><li>Other countries, Puerto Rico, Hawaii, US territories and military addresses excluded</li><li>State codes that do not exist excluded</li><li>The university’s own campus addresses excluded, shown here with a placeholder</li><li>Correctional, detention and rehabilitation facilities excluded</li></ul></div>
-<div><h3>Also part of my work</h3><ul class="why"><li>Duplicate addresses</li><li>Fund names standardized, with none repeated across the 5 choices on a letter</li><li>Deceased, do-not-contact and unsubscribed people excluded (step 2)</li></ul></div></div>
+<div><h3>Also part of my work</h3><ul class="why"><li>Duplicate addresses</li><li>Fund names made consistent, so the same fund never appears twice on a letter</li><li>Deceased, do-not-contact and unsubscribed people excluded (step 2)</li></ul></div></div>
 </details>
-<a class="repo" href="__REPO__/tree/main/projects/record-checks">Python rules, pandas script and test cases on GitHub</a>
+<a class="repo" href="__REPO__/tree/main/projects/record-checks" target="_blank" rel="noopener">Python rules, pandas script and test cases on GitHub</a>
 </div></section>
 
 <section id="lists"><div class="in">
@@ -195,20 +203,20 @@ nav{gap:16px;padding-block:6px;font-size:15px}nav .wide{display:none}
 <p class="small soft">A working example of the rules. Each real campaign set its own order, funds and opt-out codes.</p></div>
 </div>
 <details class="code"><summary>See the SQL behind the list rules</summary><p>Written for this site and tested case by case, including a check that fails if one person lands on two lists.</p><pre tabindex="0" role="region" aria-label="SQL for the list rules"><code>__LISTS__</code></pre></details>
-<a class="repo" href="__REPO__/tree/main/projects/constituent-lists">SQL and tests on GitHub</a>
+<a class="repo" href="__REPO__/tree/main/projects/constituent-lists" target="_blank" rel="noopener">SQL and tests on GitHub</a>
 </div></section>
 
 <section id="ask-section" class="panel"><div class="in">
 <p class="step">Step 3 of 3: set the ask and read the proof</p>
 <h2>The right ask and the right funds</h2>
-<p class="lead">The amounts fit a person’s giving history. Each campaign’s criteria set the funds, by school or past gifts, up to 5 per letter with no repeats. Then I reviewed live proofs before release.</p>
+<p class="lead">The amounts fit a person’s giving history. Each campaign decided which funds to offer, based on a person’s school or past gifts. A letter could list up to 5, never the same one twice. Then I reviewed live proofs before release.</p>
 <div class="two">
 <div><div class="seg" role="group" aria-label="Giving history"><button type="button" id="g1" aria-pressed="true">Has given before</button><button type="button" id="g2" aria-pressed="false">Never given</button></div>
 <div><label for="amt" id="amtl" style="font-weight:600"></label><input type="range" id="amt" min="25" max="1000" step="25" value="100"></div>
 <p class="small soft" id="asks"></p></div>
 <div><div class="letter" id="letter" aria-live="polite"></div><p class="small soft">Placeholder proof and fund names, not a real appeal. It uses your choices from steps 1 and 2.</p></div>
 </div>
-<a class="repo" href="__REPO__/tree/main/projects/fund-choices">Python fund rules and tests on GitHub</a>
+<a class="repo" href="__REPO__/tree/main/projects/fund-choices" target="_blank" rel="noopener">Python fund rules and tests on GitHub</a>
 </div></section>
 
 <section id="questions"><div class="in">
@@ -220,36 +228,36 @@ nav{gap:16px;padding-block:6px;font-size:15px}nav .wide{display:none}
 <details class="fold" open><summary><h3>Who are we missing?</h3></summary><ul class="why"><li>Who received no solicitation last year?</li><li>How many does each person receive by email and by mail?</li><li>How can we segment more precisely?</li></ul></details>
 </div>
 <details class="code"><summary>How I would measure touchpoints before a gift</summary><p>This query counts every email and letter before a person’s first gift. It leaves out event registrations, keeps donors who gave with no earlier contact, and states what happens when two contacts share a date. I wrote it for this site and tested it on small hand-checked cases.</p><pre tabindex="0" role="region" aria-label="SQL for touchpoints before a gift"><code>__TOUCH__</code></pre></details>
-<a class="repo" href="__REPO__/tree/main/projects/touchpoints">SQL and tests on GitHub</a>
+<a class="repo" href="__REPO__/tree/main/projects/touchpoints" target="_blank" rel="noopener">SQL and tests on GitHub</a>
 <details class="code"><summary>How I measure donor retention</summary><p>Each donor is new, retained or reactivated in each fiscal year. The retention rate is retained donors divided by everyone who gave the year before. I wrote this query for this site and tested it on small hand-checked cases. It uses no university data.</p><pre tabindex="0" role="region" aria-label="SQL for donor retention"><code>__RETAIN__</code></pre></details>
-<a class="repo" href="__REPO__/tree/main/projects/donor-retention">Retention SQL and tests on GitHub</a>
+<a class="repo" href="__REPO__/tree/main/projects/donor-retention" target="_blank" rel="noopener">Retention SQL and tests on GitHub</a>
 </div></section>
 
 <section id="giving" class="panel"><div class="in">
 <h2>Giving Day more than doubled in a year</h2>
-<p class="lead">The University of Miami’s 24-hour Giving Day raised a <a href="https://pride.miami.edu/archive/index-2022.html">record $3.2 million</a> in October 2022. It was one of the two biggest campaigns I set up and tracked ads for. How much it grew depends on which 2021 total you use.</p>
+<p class="lead">The University of Miami’s 24-hour Giving Day raised a <a href="https://pride.miami.edu/archive/index-2022.html" target="_blank" rel="noopener">record $3.2 million</a> in October 2022. It was one of the two biggest campaigns I set up and tracked ads for. How much it grew depends on which 2021 total you use.</p>
 <div class="two">
 <div><div class="seg" role="group" aria-label="2021 total to compare with"><button type="button" id="u" aria-pressed="true">Updated 2021 total</button><button type="button" id="f" aria-pressed="false">First 2021 total</button></div>
 <div aria-live="polite"><div class="big" id="big"></div><p id="say" style="margin-top:8px"></p></div>
-<p><b>My recommendation:</b> use the updated total and state its date. Compare donors with donors: they rose about 55%, from more than 2,070 to more than 3,200.</p></div>
-<div><ul class="bars" id="bars" aria-label="Giving Day dollars raised by year"></ul><p class="small soft">Dollars raised, from figures the university published. A plus sign means “more than”. No totals were published for 2023 or 2025, and there was no 2024 event. These are university-wide results, not mine alone. Sources: <a href="https://news.miami.edu/philanthropy/_assets/pdf/dcomm-0619-02-impact-newsletter-2019-v8.pdf">2019</a>, <a href="https://presidents-report.miami.edu/2021/philanthropy/index.html">2020</a>, <a href="https://news.miami.edu/alumni/stories/2021/11/canes-come-together-to-support-the-u-on-giving-day.html">2021 first</a>, <a href="https://news.miami.edu/alumni/stories/2022/09/onedayoneu-harnesses-the-collective-power-of-giving.html">2021 updated</a>, <a href="https://www.magazine.miami.edu/_assets/pdf/miami-magazine-winter-2022.pdf">2022</a>, <a href="https://www.alumni.miami.edu/connect/giving-day/index.html">2026</a></p></div>
+<p><b>My recommendation:</b> use the updated total, and say when it was published. Look at the number of donors too: it grew about 55%, from more than 2,070 to more than 3,200.</p></div>
+<div><ul class="bars" id="bars" aria-label="Giving Day dollars raised by year"></ul><p class="small soft">Dollars raised, from figures the university published. A plus sign means “more than”. No totals were published for 2023 or 2025, and there was no 2024 event. These are university-wide results, not mine alone. Sources: <a href="https://news.miami.edu/philanthropy/_assets/pdf/dcomm-0619-02-impact-newsletter-2019-v8.pdf" target="_blank" rel="noopener">2019</a>, <a href="https://presidents-report.miami.edu/2021/philanthropy/index.html" target="_blank" rel="noopener">2020</a>, <a href="https://news.miami.edu/alumni/stories/2021/11/canes-come-together-to-support-the-u-on-giving-day.html" target="_blank" rel="noopener">2021 first</a>, <a href="https://news.miami.edu/alumni/stories/2022/09/onedayoneu-harnesses-the-collective-power-of-giving.html" target="_blank" rel="noopener">2021 updated</a>, <a href="https://www.magazine.miami.edu/_assets/pdf/miami-magazine-winter-2022.pdf" target="_blank" rel="noopener">2022</a>, <a href="https://www.alumni.miami.edu/connect/giving-day/index.html" target="_blank" rel="noopener">2026</a></p></div>
 </div>
-<p style="margin-top:22px"><b>The wider picture:</b> Giving Day brings in about 1% of a year’s private support. The University’s yearly average grew 40% between 2010-15 and 2019-24, close to the 42% median of 39 private research universities. Source: <a href="https://educationdata.urban.org/documentation/colleges.html">federal IPEDS data</a>, which counts private gifts, grants and contracts.</p>
-<a class="repo" href="https://public.tableau.com/views/PrivatesupportattheUniversityofMiamiand38peers/PrivatesupportMiamiandpeers">Tableau dashboard: Miami and 38 peers</a>
-<a class="repo" href="__REPO__/tree/main/projects/private-support">Dashboard data and Python on GitHub</a>
-<a class="repo" href="__REPO__/tree/main/projects/giving-day">Giving Day data and SQL on GitHub</a>
+<p style="margin-top:22px"><b>The wider picture:</b> Giving Day brings in about 1% of a year’s private support. The University received about $188 million a year in the early 2010s and about $263 million a year in the early 2020s, a rise of 40%. That is about average: across 39 private research universities, the middle one grew 42%. Source: <a href="https://educationdata.urban.org/documentation/colleges.html" target="_blank" rel="noopener">federal university data</a>, which counts private gifts, grants and contracts together.</p>
+<a class="repo" href="https://public.tableau.com/views/PrivatesupportattheUniversityofMiamiand38peers/PrivatesupportMiamiandpeers" target="_blank" rel="noopener">Tableau dashboard: Miami and 38 peers</a>
+<a class="repo" href="__REPO__/tree/main/projects/private-support" target="_blank" rel="noopener">Dashboard data and Python on GitHub</a>
+<a class="repo" href="__REPO__/tree/main/projects/giving-day" target="_blank" rel="noopener">Giving Day data and SQL on GitHub</a>
 </div></section>
 
 <section id="experience"><div class="in"><h2 style="margin-bottom:28px">Experience</h2>
 <div class="job"><b>Sep 2026 to present</b><div><h3>Founder, Automation and Web Tools</h3><p class="soft">Aldo Digital Labs</p>
-<ul><li>Built and launched <a href="https://rolewind.com">Rolewind</a>, a web app and browser extension that checks job posts and fills in applications for the user to review and submit. Tracks site use with PostHog</li></ul></div></div>
+<ul><li>Built and launched <a href="https://rolewind.com" target="_blank" rel="noopener">Rolewind</a>, a web app and browser extension that checks job posts and fills in applications for the user to review and submit. Tracks site use with PostHog</li></ul></div></div>
 <div class="job"><b>Apr 2024 to Sep 2026</b><div><h3>Data Analyst II</h3><p class="soft">University of Miami</p>
 <ul><li>Pulled, segmented and validated lists in SQL Server for about 10 campaigns a year, the largest with 200,000+ constituents</li>
-<li>Delivered clean lists ready for review in 1 day, down from 5 to 6 days, by bringing SQL and Python scripts to a team that worked in Blackbaud CRM and Excel</li>
+<li>Delivered clean lists ready for review in 1 day instead of 5 or 6, by bringing SQL and Python scripts to a team that worked in Blackbaud CRM and Excel</li>
 <li>Analyzed giving in SQL by fiscal year, campaign, appeal and designation, and donor retention across fiscal years, with event registrations filtered out of the gift data</li>
 <li>Wrote reusable SQL that removed deceased, do-not-contact, unsubscribed and opted-out people from every campaign list</li></ul>
 <details class="fold more" open><summary class="mob">More from this role</summary><ul>
-<li>Followed each campaign’s data criteria, set by stakeholders, including up to 5 funds per letter, and made sure fund names were standard and none repeated</li>
+<li>Followed each campaign’s data criteria, set by stakeholders, including up to 5 funds per letter, and made sure fund names were consistent and never repeated</li>
 <li>Built custom ask ladders from giving history</li>
 <li>Cleaned names, professional titles and addresses, and built addressees and salutations, for individuals and their spouses with Python (pandas) and Excel, and left off spouses who had opted out</li>
 <li>Caught data quality and list criteria problems before mailings went out by reviewing data requests and live proofs, and trained a new hire</li>
@@ -268,8 +276,8 @@ nav{gap:16px;padding-block:6px;font-size:15px}nav .wide{display:none}
 </div></section>
 </main>
 
-<footer><section id="contact"><div class="in"><h2>Need someone to get the data right?</h2><p>I’m looking for a fully remote data analyst role, and I’m open to contract and <span class="nb">part-time</span> work.</p><a href="mailto:alfredo012017@yahoo.com">alfredo012017@yahoo.com</a><a href="https://linkedin.com/in/alfredodominguez1">linkedin.com/in/alfredodominguez1</a><a href="/Alfredo_Dominguez_Resume.pdf">Resume (PDF)</a>
-<p class="small"><!-- __POSTHOG__ -->This site counts visits with PostHog. It sets no cookies and does not record what you type.</p>
+<footer><section id="contact"><div class="in"><h2>Need someone to get the data right?</h2><p>I’m looking for a fully remote data analyst role, and I’m open to contract and <span class="nb">part-time</span> work.</p><a href="mailto:alfredo012017@yahoo.com">alfredo012017@yahoo.com</a><a href="https://linkedin.com/in/alfredodominguez1" target="_blank" rel="noopener">linkedin.com/in/alfredodominguez1</a><a href="/Alfredo_Dominguez_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+<p class="small">This site counts visits with Google Analytics, which uses cookies, except in Europe. It does not record what you type.</p>
 </div></section></footer>
 
 <script>{
@@ -445,7 +453,7 @@ $('bars').innerHTML=B.map(b=>`<li class="${b[0]=='2021'||b[0]=='2022'?'k':''}"><
 const gd=x=>{
   const p=$('bars').children[2].lastChild;p.firstChild.style.width=w(x?.95:1.229705);p.lastChild.textContent=x?'$950K+':'$1.23M';
   $('big').innerHTML=x?'<small>About</small>237%':'<small>At least</small>160%';
-  $('say').textContent=x?'more dollars than the “more than $950,000” reported a month after the 2021 event.':'more dollars than the $1,229,705 reported for 2021 before the next event.';press('f','u',!!x)
+  $('say').textContent=x?'more dollars than the first 2021 figure, “more than $950,000”, reported a month after that event.':'more dollars than the 2021 total of $1,229,705, which was updated shortly before the 2022 event.';press('f','u',!!x)
 };
 $('u').onclick=()=>gd(0);$('f').onclick=()=>gd(1);gd(0);
 }</script>

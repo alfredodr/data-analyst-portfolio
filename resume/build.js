@@ -50,10 +50,10 @@ const children = [
 
   job('Data Analyst II', 'University of Miami', 'Apr 2024 to Sep 2026'),
   bullet('Pulled, segmented and validated lists in SQL for about 10 campaigns a year, the largest with 200,000+ constituents: alumni, parents, faculty, staff, donors and potential donors.'),
-  bullet('Delivered clean lists ready for review in 1 day, down from 5 to 6 days, by bringing SQL and Python scripts to a team that worked in Blackbaud CRM and Excel.'),
+  bullet('Delivered clean lists ready for review in 1 day instead of 5 or 6, by bringing SQL and Python scripts to a team that worked in Blackbaud CRM and Excel.'),
   bullet('Analyzed giving in SQL by fiscal year, campaign, appeal and designation, and donor retention across fiscal years, with event registrations filtered out of the gift data.'),
   bullet('Wrote reusable SQL that removed deceased, do-not-contact, unsubscribed and opted-out people from every list.'),
-  bullet('Followed each campaign’s data criteria, set by stakeholders, including up to 5 funds per letter, and made sure fund names were standard and none repeated.'),
+  bullet('Followed each campaign’s data criteria, set by stakeholders, including up to 5 funds per letter, and made sure fund names were consistent and never repeated.'),
   bullet('Cleaned names, professional titles and addresses, and built addressees and salutations, for individuals and their spouses with Python (pandas) and Excel, and left off spouses who had opted out.'),
   bullet('Built custom ask ladders from giving history and up to 5 segments per campaign, for appeals such as Giving Day, Giving Tuesday, Homecoming, Fall Appeal, Calendar Year End and Fiscal Year End.'),
   bullet('Caught data and criteria problems before mailings by reviewing requests and live proofs. Trained a new hire.'),
@@ -61,7 +61,7 @@ const children = [
 
   job('Associate Director, Digital Ad Marketing', 'University of Miami', 'Apr 2022 to Mar 2024'),
   bullet('Oversaw digital data analysis, UTM tracking and paid ad tracking for the Gables and Medical campuses.'),
-  bullet('Set up and tracked Google Ads and Facebook Ads for annual campaigns, led by Homecoming and Giving Day, which raised a university-wide record of $3.2M+ from 3,200+ donors in 2022.'),
+  bullet('Set up and tracked Google Ads and Facebook Ads for annual campaigns, led by Homecoming and Giving Day, which raised a university-wide record of more than $3.2 million from 3,200+ donors in 2022.'),
   bullet('Main contact for ad tracking. Set up full lead tracking from database to Google, Facebook and Twitter Ads.'),
   bullet('Created landing pages and tracked website activity with Google Analytics (GA4) and Google Tag Manager.'),
   bullet('Tracked UM License Plate requests from Google and Facebook ads through to form submission in Qualtrics.'),
@@ -74,7 +74,7 @@ const children = [
 
   heading('PORTFOLIO PROJECTS'),
   bullet('Touchpoints before a first gift: tested SQL with CTEs and window functions that counts contacts by channel.'),
-  bullet('Giving Day growth: compared two published 2021 totals and recommended which baseline to use.'),
+  bullet('Giving Day growth: compared two published 2021 totals and recommended which one to use.'),
 
   heading('EDUCATION AND PROFESSIONAL DEVELOPMENT'),
   line([text('Bachelor’s degree in Computer Science', { bold: true }), text(', University of Sancti Spiritus, Cuba')], { spacing: { after: 30 } }),

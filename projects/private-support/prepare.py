@@ -49,10 +49,10 @@ def build(df):
         for u, g in t.groupby("University"):
             latest, before = g["Support"].iloc[-1], g["Support"].iloc[-2]
             kpis += [(u, measure, *row) for row in (
-                ("Average per year, 2019-24", money(last[u]), f"2010-15: {money(first[u])}"),
+                ("Average per year, early 2020s", money(last[u]), f"Early 2010s: {money(first[u])}"),
                 ("Growth between those periods", f"{growth[u]:.0%}", f"Median of all 39: {growth.median():.0%}"),
                 ("Latest year, 2023-24", money(latest), f"{latest / before - 1:+.0%} from the year before"),
-                ("Rank of 39 universities", ordinal(rank[u]), f"2010-15: {ordinal(was[u])}"))]
+                ("Rank of 39 universities", ordinal(rank[u]), f"Early 2010s: {ordinal(was[u])}"))]
     columns = ["University", "Measure", "Academic year", "Support", "Peer low", "Peer median", "Peer high",
                "Change", "Change size", "First average", "Last average", "Growth", "Rank"]
     return (pd.concat(trend)[columns].round(4),

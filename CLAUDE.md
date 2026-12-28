@@ -16,7 +16,7 @@ Static portfolio site, one-page resume, and seven small SQL and Python projects.
 |---|---|
 | `src/index.template.html` | Website source. Edit this, never `public/index.html` |
 | `build.py` | Puts the real SQL files into the page |
-| `site.json` | Live address, repo address and public PostHog key. Analytics is left out while the key is empty |
+| `site.json` | Live address and repo address. The Google Tag Manager code is in the template and in `public/404.html` |
 | `public/` | The only folder that is deployed |
 | `resume/build.js` | Resume source |
 | `projects/` | Record checks, constituent lists, fund choices, touchpoints, donor retention, Giving Day, private support (data behind the Tableau dashboard) |
