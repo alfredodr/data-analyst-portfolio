@@ -1,0 +1,14 @@
+{
+  "name": "alfredo-dominguez-portfolio",
+  "private": true,
+  "scripts": {
+    "build": "python3 build.py",
+    "resume": "node resume/build.js public resume/Alfredo_Dominguez_Resume.docx && soffice --headless --convert-to pdf --outdir public resume/Alfredo_Dominguez_Resume.docx",
+    "resume:private": "node --env-file=.env resume/build.js private private/Alfredo_J_Dominguez_Data_Analyst_Resume.docx && soffice --headless --convert-to pdf --outdir private private/Alfredo_J_Dominguez_Data_Analyst_Resume.docx",
+    "test": "node --test tests/site.test.js && python3 projects/record-checks/test_record.py && python3 projects/constituent-lists/test_lists.py && python3 projects/touchpoints/test_touchpoints.py"
+  },
+  "devDependencies": {
+    "docx": "^9.0.0",
+    "jszip": "^3.10.2"
+  }
+}
